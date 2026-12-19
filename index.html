@@ -1,0 +1,4173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" id="metaThemeColor" />
+  <title>سويتها لو بعدك؟ — المهام والمؤقت والأوضاع</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --surface-soft: #0f172a;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #14b8a6;
+        --primary-dark: #0f766e;
+        --primary-hover: #2dd4bf;
+        --primary-soft: rgba(20, 184, 166, 0.16);
+        --success: #22c55e;
+        --success-hover: #16a34a;
+        --success-soft: rgba(34, 197, 94, 0.16);
+        --danger: #ef4444;
+        --danger-hover: #dc2626;
+        --danger-soft: rgba(239, 68, 68, 0.18);
+        --amber: #f59e0b;
+        --amber-soft: rgba(245, 158, 11, 0.16);
+        --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    /* Mode themes */
+    body[data-mode="study"] {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(37, 99, 235, 0.14);
+    }
+
+    body[data-mode="work"] {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(79, 70, 229, 0.14);
+    }
+
+    body[data-mode="workout"] {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-hover: #f97316;
+      --primary-soft: rgba(234, 88, 12, 0.15);
+    }
+
+    body[data-mode="sleep"] {
+      --bg: #050814;
+      --surface: #0f1629;
+      --surface-soft: #090d1a;
+      --text: #cbd5e1;
+      --muted: #64748b;
+      --border: #1e293b;
+      --primary: #6366f1;
+      --primary-dark: #312e81;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+    }
+
+    body[data-mode="theater"] {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-soft: #050505;
+      --text: #a3a3a3;
+      --muted: #525252;
+      --border: #1f1f1f;
+      --primary: #404040;
+      --primary-dark: #171717;
+      --primary-soft: rgba(115, 115, 115, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Tahoma", "Noto Sans Arabic", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      padding: calc(16px + env(safe-area-inset-top)) 0 18px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      transition: background 0.25s ease;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      opacity: 0.92;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.muted {
+      opacity: 0.65;
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    /* Main Bottom Navigation (Mobile/APK friendly) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover,
+    .chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: var(--success-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      background: var(--border);
+    }
+
+    /* Alarm & Voice Settings */
+    .alarm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .alarm-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .alarm-row label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .alarm-select {
+      width: auto !important;
+      min-width: 145px;
+      padding: 7px 10px !important;
+      font-size: 0.82rem !important;
+      border-radius: 10px !important;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    .alarm-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.5;
+      background: var(--surface-soft);
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px dashed var(--border);
+      margin-top: 8px;
+    }
+
+    /* Filter Tabs */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .text-btn:hover {
+      background: var(--danger-soft);
+    }
+
+    .text-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+      background: transparent;
+    }
+
+    /* Task Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .task-card.due-now {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-soft);
+    }
+
+    .task-card.completed {
+      opacity: 0.72;
+      background: var(--surface-soft);
+    }
+
+    .task-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .task-card.completed .task-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-paused {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .timer-display {
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .task-card.paused .timer-display {
+      color: var(--amber);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s linear;
+    }
+
+    .task-card.paused .progress-bar {
+      background: var(--amber);
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .action-btn {
+      flex: 1;
+      min-width: 78px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .action-btn.ask {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .action-btn.del {
+      flex: 0 0 auto;
+      min-width: 40px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.2);
+    }
+
+    /* Study / Focus Timer View */
+    .study-card {
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .phase-pills {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .phase-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .phase-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 16px;
+    }
+
+    .ring-svg {
+      width: 220px;
+      height: 220px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 12;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 12;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .study-time {
+      font-size: 2.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      line-height: 1.05;
+    }
+
+    .study-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .study-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .study-controls .btn {
+      flex: 1;
+      max-width: 180px;
+    }
+
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Modes Grid */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mode-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .mode-card:active {
+      transform: scale(0.97);
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .mode-emoji {
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .mode-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .mode-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* Fullscreen Dimmed Overlay for Sleep & Theater Modes */
+    .mode-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .mode-overlay.open {
+      display: flex;
+    }
+
+    .mode-overlay.sleep-style {
+      background: #030612;
+      color: #64748b;
+    }
+
+    .mode-overlay.theater-style {
+      background: #000000;
+      color: #3f3f46;
+    }
+
+    .overlay-clock {
+      font-size: 4rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      letter-spacing: 2px;
+      margin: 0 0 8px;
+      opacity: 0.85;
+    }
+
+    .overlay-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .overlay-sub {
+      font-size: 0.86rem;
+      margin: 0 0 26px;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .overlay-exit {
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
+    /* Chat & Calls View */
+    .comm-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
+    .comm-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .comm-switch-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .contact-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .contact-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .contact-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 270px;
+      overflow-y: auto;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .msg-bubble.me {
+      align-self: flex-start;
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bubble.other {
+      align-self: flex-end;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-meta {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.78;
+      margin-top: 4px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+    }
+
+    .chat-send-btn {
+      flex: 0 0 auto;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .call-actions-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .call-actions-bar .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      min-width: 110px;
+    }
+
+    .p2p-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .p2p-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .p2p-status {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .p2p-status.connected {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .device-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+
+    .device-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .device-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .device-id-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .perm-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .perm-badge.pending {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .p2p-textarea {
+      width: 100%;
+      min-height: 62px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      direction: ltr;
+      resize: vertical;
+      margin: 6px 0;
+    }
+
+    /* Fullscreen Call Overlay */
+    .call-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: linear-gradient(180deg, #0f172a, #020617);
+      color: #f8fafc;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(40px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .call-overlay.open {
+      display: flex;
+    }
+
+    .call-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, 0.22);
+      border: 2px solid rgba(20, 184, 166, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      margin: 0 auto 14px;
+    }
+
+    .call-video-preview {
+      width: 160px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #000;
+      display: none;
+      margin: 8px auto 0;
+    }
+
+    .call-video-preview.show {
+      display: block;
+    }
+
+    .call-controls-grid {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .call-ctrl-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .call-ctrl-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    .call-ctrl-btn.hangup {
+      background: #dc2626;
+      border-color: #dc2626;
+      width: 64px;
+      height: 64px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 30px 18px;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 2.3rem;
+      margin-bottom: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.22s ease;
+    }
+
+    .ring-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+      animation: ringPulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.06) rotate(-8deg); }
+      50% { transform: scale(1.08) rotate(8deg); }
+      75% { transform: scale(1.04) rotate(-4deg); }
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .modal-question {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 4px 0 10px;
+      color: var(--text);
+    }
+
+    .modal-task-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 0 10px;
+      word-break: break-word;
+    }
+
+    .modal-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btns .btn {
+      padding: 14px 12px;
+      font-size: 0.98rem;
+      border-radius: 14px;
+    }
+
+    .snooze-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 160;
+      width: calc(100% - 32px);
+      max-width: 400px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .grid-2, .modes-grid {
+        grid-template-columns: 1fr;
+      }
+      .modal-question {
+        font-size: 1.32rem;
+      }
+      .tab-btn {
+        padding: 7px 9px;
+        font-size: 0.78rem;
+      }
+      .overlay-clock {
+        font-size: 3.1rem;
+      }
+    }
+  </style>
+</head>
+<body data-mode="normal">
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2.5"></path>
+              <path d="M5 3 2 6"></path>
+              <path d="m22 6-3-3"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>سويتها لو بعدك؟</h1>
+            <p>
+              <span>المهام والمؤقت</span>
+              <span class="mode-pill" id="headerModeLabel">وضع عادي</span>
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="notifToggleBtn" class="icon-btn" title="تفعيل إشعارات الجهاز" aria-label="تفعيل إشعارات الجهاز">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+            </svg>
+          </button>
+          <button id="soundToggleBtn" class="icon-btn" title="تشغيل أو كتم الصوت" aria-label="تشغيل أو كتم الصوت">
+            <svg id="soundIconOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundIconOff" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" id="statActive">0</div>
+          <div class="stat-lbl">مهام نشطة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statDone">0</div>
+          <div class="stat-lbl">مكتملة ✅</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="statStudySessions">0</div>
+          <div class="stat-lbl">جلسات دراسة</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= VIEW 1: TASKS ================= -->
+    <section id="view-tasks" class="view-section active">
+      <div class="card">
+        <h2 class="form-title">➕ إضافة مهمة جديدة</h2>
+        <form id="taskForm" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="taskTitle">شنو المهمة؟</label>
+            <input type="text" id="taskTitle" placeholder="مثلاً: أشرب مي، أدرس الفصل الأول، أراجع الملاحظات..." maxlength="120" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="intervalValue">كل شكد يذكّرك؟</label>
+              <input type="text" inputmode="numeric" id="intervalValue" value="15" placeholder="مثلاً: 15" />
+            </div>
+            <div class="field">
+              <label for="intervalUnit">الوحدة</label>
+              <select id="intervalUnit">
+                <option value="sec">ثانية (للتجربة السريعة)</option>
+                <option value="min" selected>دقيقة</option>
+                <option value="hour">ساعة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="preset-chips" aria-label="اختيارات سريعة للوقت">
+            <button type="button" class="chip" data-val="10" data-unit="sec">10 ثوانٍ (تجربة)</button>
+            <button type="button" class="chip" data-val="1" data-unit="min">1 دقيقة</button>
+            <button type="button" class="chip" data-val="5" data-unit="min">5 دقائق</button>
+            <button type="button" class="chip selected" data-val="15" data-unit="min">15 دقيقة</button>
+            <button type="button" class="chip" data-val="30" data-unit="min">30 دقيقة</button>
+            <button type="button" class="chip" data-val="1" data-unit="hour">ساعة</button>
+          </div>
+
+          <div class="field" style="margin-top:12px">
+            <label for="targetTime">وقت مستهدف (اختياري)</label>
+            <input type="time" id="targetTime" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">إضافة وبدء التذكير</button>
+        </form>
+      </div>
+
+      <!-- Alarm & Voice Settings -->
+      <div class="card">
+        <div class="alarm-row">
+          <label for="ringtoneSelect">🔊 نغمة المنبه:</label>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap">
+            <select id="ringtoneSelect" class="alarm-select">
+              <option value="loud">منبه قوي متكرر</option>
+              <option value="bell">جرس واضح</option>
+              <option value="fast">رنة تنبيه سريعة</option>
+              <option value="soft">نغمة هادئة (للنوم)</option>
+            </select>
+            <button type="button" id="testSoundBtn" class="mini-btn">اختبار الصوت</button>
+          </div>
+        </div>
+
+        <div class="alarm-row">
+          <div style="display:flex; gap:6px; flex-wrap:wrap">
+            <button type="button" id="voiceToggleBtn" class="mini-btn">🗣️ نطق عربي: متوقف</button>
+            <button type="button" id="wakeLockBtn" class="mini-btn">🔆 إبقاء الشاشة شغالة</button>
+          </div>
+        </div>
+
+        <div class="alarm-note" id="voiceStatusNote">
+          جاري فحص أصوات النطق المتوفرة على جهازك...
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-filter="all">الكل (<span id="countAll">0</span>)</button>
+          <button type="button" class="tab-btn" data-filter="active">النشطة (<span id="countActive">0</span>)</button>
+          <button type="button" class="tab-btn" data-filter="completed">المكتملة (<span id="countDone">0</span>)</button>
+        </div>
+        <button type="button" id="clearDoneBtn" class="text-btn">مسح المكتملة</button>
+      </div>
+
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= VIEW 2: STUDY / FOCUS TIMER ================= -->
+    <section id="view-study" class="view-section">
+      <div class="card study-card">
+        <div class="phase-pills" role="tablist">
+          <button type="button" class="phase-pill active" data-phase="focus">📚 وقت دراسة</button>
+          <button type="button" class="phase-pill" data-phase="break">☕ استراحة</button>
+        </div>
+
+        <div class="field" style="max-width:340px; margin:0 auto 14px">
+          <input type="text" id="studySubjectInput" placeholder="شنو تدرس أو تركز عليه هسه؟ (مثلاً: رياضيات)" maxlength="80" style="text-align:center" />
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-fg" id="studyRing" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="study-time" id="studyTimeDisplay">25:00</div>
+            <div class="study-label" id="studyPhaseLabel">جلسة تركيز</div>
+          </div>
+        </div>
+
+        <div class="study-controls">
+          <button type="button" id="studyStartPauseBtn" class="btn btn-primary">▶️ ابدأ</button>
+          <button type="button" id="studyResetBtn" class="btn btn-soft">🔄 إعادة</button>
+        </div>
+
+        <div class="preset-chips" style="justify-content:center">
+          <button type="button" class="chip" data-study-min="15" data-break-min="3">15 / 3 د</button>
+          <button type="button" class="chip selected" data-study-min="25" data-break-min="5">25 / 5 بومودورو</button>
+          <button type="button" class="chip" data-study-min="50" data-break-min="10">50 / 10 عميق</button>
+          <button type="button" class="chip" data-study-min="1" data-break-min="1">دقيقة (تجربة)</button>
+        </div>
+
+        <div style="display:flex; gap:8px; justify-content:center; align-items:center; margin-top:12px">
+          <input type="text" inputmode="numeric" id="customStudyMin" value="25" style="max-width:90px; text-align:center; padding:8px" aria-label="دقائق مخصصة" />
+          <button type="button" id="applyCustomStudyBtn" class="mini-btn">تطبيق الدقائق</button>
+        </div>
+
+        <div class="session-badge">
+          🏆 الجلسات المكتملة: <span id="studySessionBadge">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: MODES ================= -->
+    <section id="view-modes" class="view-section">
+      <div class="card">
+        <h2 class="form-title">🎛️ أوضاع التطبيق السريعة</h2>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0 0 14px; line-height:1.5">
+          اختار الوضع اللي يناسبك حتى يتغير شكل التطبيق والصوت وإضاءة الشاشة مباشرة.
+        </p>
+
+        <div class="modes-grid" id="modesGrid">
+          <button type="button" class="mode-card active" data-mode-pick="normal">
+            <div class="mode-emoji">⚡</div>
+            <div class="mode-title">وضع عادي</div>
+            <div class="mode-desc">الألوان الأساسية مع تذكيرات وصوت منبه واضح.</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode-pick="sleep">
+            <div class="mode-emoji">🌙</div>
+            <div class="mode-title">وضع النوم</div>
+            <div class="mode-desc">شاشة معتمة مريحة للعين مع ساعة ليلية وصوت هادئ.</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode-pick="theater">
+            <div class="mode-emoji">🎬</div>
+            <div class="mode-title">وضع المسرح</div>
+            <div class="mode-desc">شاشة سوداء بالكامل وكتم تام للصوت والاهتزاز.</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode-pick="study">
+            <div class="mode-emoji">📚</div>
+            <div class="mode-title">وضع الدراسة</div>
+            <div class="mode-desc">يفتح مؤقت الدراسة مباشرة ويثبّت الشاشة شغالة مع جرس واضح.</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode-pick="work">
+            <div class="mode-emoji">💼</div>
+            <div class="mode-title">وضع العمل</div>
+            <div class="mode-desc">واجهة تركيز عالية مع منبه قوي متكرر للمهام المهمة.</div>
+          </button>
+
+          <button type="button" class="mode-card" data-mode-pick="workout">
+            <div class="mode-emoji">🏃</div>
+            <div class="mode-title">وضع الرياضة</div>
+            <div class="mode-desc">ألوان حماسية، نغمة سريعة، وتثبيت الشاشة أثناء التمرين.</div>
+          </button>
+        </div>
+
+        <div class="alarm-note" style="margin-top:14px">
+          💡 <strong>ملاحظة مهمة للـ APK:</strong> ملف HTML واحده يتحكم بإضاءة التطبيق نفسه والصوت والشاشة داخله فقط، وما يقدر يغيّر إعدادات جهاز الأندرويد نفسها (مثل وضع عدم الإزعاج أو قفل النظام). إذا تريد الوضع يغيّر إعدادات الجهاز مباشرة بعد التحويل إلى APK، لازم تضيف صلاحيات أندرويد أصلية (مثل <code>NotificationPolicyManager</code> / <code>AlarmManager</code>).
+        </div>
+      </div>
+    </section>
+    <!-- ================= VIEW 4: CHAT & CALLS ================= -->
+    <section id="view-comm" class="view-section">
+      <div class="card">
+        <h2 class="form-title">💬 التشات والمكالمات</h2>
+
+        <div class="comm-switch" role="tablist">
+          <button type="button" class="comm-switch-btn active" data-comm-net="online">🌐 عبر الإنترنت</button>
+          <button type="button" class="comm-switch-btn" data-comm-net="local">📶 محلي (بدون نت)</button>
+        </div>
+
+        <!-- Realistic Peer Discovery & Permission System -->
+        <div class="p2p-box">
+          <div class="p2p-head">
+            <strong style="font-size:0.86rem">📡 اكتشاف الأجهزة والصلاحيات</strong>
+            <span class="p2p-status" id="discoverableBadge">مرئي للآخرين</span>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:8px">
+            <div>
+              <label for="myDeviceNameInput" style="font-size:0.74rem; color:var(--muted); font-weight:700; display:block; margin-bottom:4px">اسم جهازك على الشبكة</label>
+              <input type="text" id="myDeviceNameInput" maxlength="32" style="padding:8px 10px; font-size:0.84rem" placeholder="مثلاً: موبايل أحمد" />
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:flex-end; gap:4px">
+              <div style="font-size:0.72rem; color:var(--muted)">معرّفك: <code id="myDeviceIdLabel">DEV-0000</code></div>
+              <button type="button" id="toggleDiscoverableBtn" class="mini-btn active" style="justify-content:center">👁️ مرئي: شغّال</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px">
+            <button type="button" id="scanDevicesBtn" class="mini-btn active">🔍 بحث عن الأجهزة</button>
+            <button type="button" id="btEnableBtn" class="mini-btn">⚡ تشغيل البلوتوث</button>
+            <button type="button" id="btScanBtn" class="mini-btn">🟦 فحص بلوتوث</button>
+            <button type="button" id="clearDeniedBtn" class="mini-btn">مسح القائمة</button>
+          </div>
+
+          <div id="discoveredList" style="margin-top:6px">
+            <div style="font-size:0.76rem; color:var(--muted); padding:6px 0">اضغط «بحث» حتى تشوف الأجهزة الحقيقية اللي فاتحة التطبيق بنفس الجلسة أو على نفس خادم <code>wss://</code>.</div>
+          </div>
+
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:8px; line-height:1.45; border-top:1px dashed var(--border); padding-top:7px">
+            ℹ️ المتصفح ما يكدر يفحص شبكة الواي فاي مباشرة لأسباب أمنية؛ لذلك البحث هنا <strong>حقيقي بدون أجهزة وهمية</strong> ويشتغل بين نوافذ التطبيق المفتوحة أو عبر خادم <code>wss://</code>، وعند التحويل لـ APK تقدر تربط نفس نظام الطلب والموافقة مع <code>NsdManager</code> أو <code>Nearby Connections</code> حتى يكتشف الموبايلات القريبة تلقائياً.
+          </div>
+        </div>
+
+        <div class="p2p-box">
+          <div class="p2p-head">
+            <strong style="font-size:0.84rem">🔗 نقل الرسائل المباشر (من هنا لهنا)</strong>
+            <span class="p2p-status" id="p2pStatusBadge">متصل بين النوافذ تلقائياً</span>
+          </div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:8px; line-height:1.45">
+            لتجربتها فوراً: افتح نفس الملف بصفحتين وراسل وراح توصل الرسالة من صفحة لصفحة. وللربط بين <strong>جهازين مختلفين بدون خادم</strong>، استخدم كود WebRTC تحت:
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px">
+            <button type="button" id="p2pCreateOfferBtn" class="mini-btn active">1) إنشاء كود ربط</button>
+            <button type="button" id="p2pAcceptCodeBtn" class="mini-btn">2) تطبيق كود الطرف الثاني</button>
+            <button type="button" id="p2pCopyCodeBtn" class="mini-btn">📋 نسخ الكود</button>
+            <button type="button" id="p2pDisconnectBtn" class="mini-btn" style="display:none; color:var(--danger)">قطع</button>
+          </div>
+          <textarea id="p2pCodeBox" class="p2p-textarea" placeholder="يطلع هنا كود الربط (Offer / Answer) أو الصق كود الجهاز الثاني هنا..."></textarea>
+          <details style="margin-top:6px">
+            <summary style="font-size:0.76rem; font-weight:700; color:var(--primary); cursor:pointer">⚙️ أو اربط بخادم WebSocket خاص (wss://)</summary>
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap">
+              <input type="text" id="wsUrlInput" placeholder="wss://example.com/chat" dir="ltr" style="flex:1; min-width:160px; padding:8px 10px; font-size:0.8rem" />
+              <button type="button" id="wsConnectBtn" class="mini-btn active">اتصال</button>
+            </div>
+          </details>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px">
+          <input type="text" id="newContactInput" placeholder="أضف اسم شخص أو غرفة (مثلاً: أحمد، العائلة)..." maxlength="40" />
+          <button type="button" id="addContactBtn" class="mini-btn active" style="white-space:nowrap">+ إضافة</button>
+        </div>
+
+        <div class="contact-strip" id="contactStrip"></div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap">
+          <div style="font-size:0.86rem; font-weight:800">المحادثة مع: <span id="activeContactName" style="color:var(--primary)">غرفة الدراسة</span></div>
+          <div style="font-size:0.75rem; color:var(--muted)">كود الغرفة: <code id="activeRoomCode">DR-101</code></div>
+        </div>
+
+        <div class="call-actions-bar">
+          <button type="button" id="startVoiceCallBtn" class="btn btn-success">📞 مكالمة صوتية</button>
+          <button type="button" id="startVideoCallBtn" class="btn btn-primary">🎥 مكالمة فيديو</button>
+          <button type="button" id="clearChatBtn" class="btn btn-soft" style="flex:0 0 auto; min-width:auto">مسح</button>
+        </div>
+
+        <div class="chat-box" id="chatBox" aria-live="polite"></div>
+
+        <form id="chatForm" class="chat-input-row" autocomplete="off" novalidate>
+          <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." maxlength="300" />
+          <button type="submit" class="chat-send-btn">إرسال</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-view="tasks">
+        <span class="nav-icon">✅</span>
+        <span>المهام</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="study">
+        <span class="nav-icon">⏱️</span>
+        <span>المؤقت والدراسة</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="modes">
+        <span class="nav-icon">🎛️</span>
+        <span>الأوضاع</span>
+      </button>
+      <button type="button" class="nav-btn" data-view="comm">
+        <span class="nav-icon">💬</span>
+        <span>التواصل</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Dimmed Fullscreen Overlay for Sleep & Theater Modes -->
+  <div id="modeOverlay" class="mode-overlay" role="dialog" aria-modal="true">
+    <div class="overlay-clock" id="overlayClock">00:00</div>
+    <h2 class="overlay-title" id="overlayTitle">وضع النوم</h2>
+    <p class="overlay-sub" id="overlaySub">الشاشة معتمة لحماية عينيك. الصوت الآن هادئ ومريح.</p>
+    <button type="button" id="exitOverlayBtn" class="overlay-exit">إنهاء الوضع والعودة</button>
+  </div>
+
+  <!-- Reminder Modal ("سويتها لو بعدك؟") -->
+  <div id="reminderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalQuestionTitle">
+    <div class="modal-card">
+      <div class="ring-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+        </svg>
+      </div>
+      <div class="modal-badge" id="modalReminderCount">تذكير رقم 1</div>
+      <h2 class="modal-question" id="modalQuestionTitle">سويتها لو بعدك؟</h2>
+      <div class="modal-task-title" id="modalTaskName">—</div>
+      <p class="modal-sub" id="modalSubText">إذا اخترت «لا، بعدني» راح أذكّرك مرة ثانية تلقائياً.</p>
+
+      <div class="modal-btns">
+        <button type="button" id="btnYesDone" class="btn btn-success">نعم، سويتها ✅</button>
+        <button type="button" id="btnNoLater" class="btn btn-danger">لا، بعدني ⏳</button>
+      </div>
+
+      <div class="snooze-row">
+        <span>تأجيل سريع:</span>
+        <button type="button" class="chip" data-snooze="60">دقيقة</button>
+        <button type="button" class="chip" data-snooze="300">5 دقائق</button>
+        <button type="button" class="chip" data-snooze="900">15 دقيقة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card" style="max-width:340px">
+      <h2 class="modal-question" id="confirmTitle" style="font-size:1.22rem">مسح المهام المكتملة؟</h2>
+      <p class="modal-sub">راح تنحذف كل المهام اللي كملتها من القائمة.</p>
+      <div class="modal-btns">
+        <button type="button" id="confirmClearYes" class="btn btn-danger">إي، امسحها</button>
+        <button type="button" id="confirmClearNo" class="btn btn-soft">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Call Overlay -->
+  <div id="callOverlay" class="call-overlay" role="dialog" aria-modal="true">
+    <div>
+      <div style="font-size:0.82rem; opacity:0.8; margin-bottom:10px" id="callNetworkLabel">🌐 عبر الإنترنت (واجهة تجربة محلية)</div>
+      <div class="call-avatar" id="callAvatar">📞</div>
+      <h2 style="margin:0; font-size:1.55rem" id="callContactTitle">—</h2>
+      <div style="font-size:1rem; opacity:0.85; margin-top:6px; font-variant-numeric:tabular-nums" id="callStatusText">جاري الاتصال...</div>
+      <video id="callRemoteVideo" class="call-video-preview" style="width:240px; height:240px" autoplay playsinline></video>
+      <video id="callVideoPreview" class="call-video-preview" style="width:110px; height:140px; margin-top:8px" autoplay muted playsinline></video>
+      <audio id="callRemoteAudio" autoplay></audio>
+    </div>
+
+    <div class="call-controls-grid">
+      <button type="button" id="callMuteBtn" class="call-ctrl-btn" title="كتم الميكروفون" aria-label="كتم الميكروفون">🎤</button>
+      <button type="button" id="callSpeakerBtn" class="call-ctrl-btn active" title="مكبر الصوت" aria-label="مكبر الصوت">🔊</button>
+      <button type="button" id="callCamBtn" class="call-ctrl-btn" title="تشغيل أو إيقاف الكاميرا" aria-label="تشغيل أو إيقاف الكاميرا">📷</button>
+      <button type="button" id="callHangupBtn" class="call-ctrl-btn hangup" title="إنهاء المكالمة" aria-label="إنهاء المكالمة">📵</button>
+    </div>
+  </div>
+
+  <!-- Incoming Connection Permission Modal -->
+  <div id="permissionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="permModalTitle">
+    <div class="modal-card" style="max-width:380px">
+      <div class="modal-badge">طلب اتصال جديد 🔐</div>
+      <h2 class="modal-question" id="permModalTitle" style="font-size:1.3rem">تسمح لهذا الجهاز يتصل بيك؟</h2>
+      <div class="modal-task-title" id="permRequesterName">—</div>
+      <p class="modal-sub" id="permRequesterMeta">إذا قبلت، راح يقدر يتراسل وياك مباشرة. وتكدر تلغي الصلاحية بأي وقت.</p>
+      <div class="modal-btns">
+        <button type="button" id="permAllowBtn" class="btn btn-success">سماح وقبول ✅</button>
+        <button type="button" id="permDenyBtn" class="btn btn-danger">رفض ❌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap">
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'iraqi_task_reminder_v2';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 96; // 603.19
+
+      const MODE_META = {
+        normal: { label: 'وضع عادي', themeColor: '#0f766e' },
+        sleep: { label: 'وضع النوم', themeColor: '#050814' },
+        theater: { label: 'وضع المسرح', themeColor: '#000000' },
+        study: { label: 'وضع الدراسة', themeColor: '#1d4ed8' },
+        work: { label: 'وضع العمل', themeColor: '#3730a3' },
+        workout: { label: 'وضع الرياضة', themeColor: '#c2410c' }
+      };
+
+      let state = {
+        tasks: [],
+        filter: 'all',
+        activeView: 'tasks',
+        activeMode: 'normal',
+        soundEnabled: true,
+        ringtone: 'loud',
+        voiceEnabled: false,
+        totalReminders: 0,
+        studySessions: 0,
+        studyFocusMin: 25,
+        studyBreakMin: 5,
+        commNet: 'online',
+        contacts: [],
+        activeContactId: null,
+        messages: {},
+        myDeviceName: '',
+        myDeviceId: '',
+        discoverable: true,
+        approvedPeerIds: []
+      };
+
+      // Study timer runtime
+      let studyPhase = 'focus'; // 'focus' | 'break'
+      let studyRunning = false;
+      let studyDurationSec = 25 * 60;
+      let studyRemainingSec = 25 * 60;
+      let studyEndAt = null;
+
+      // Reminders runtime
+      let reminderQueue = [];
+      let activeModalTaskId = null;
+      let activeModalIsStudy = false;
+      let audioCtx = null;
+      let alarmLoopTimer = null;
+      let wakeLockSentinel = null;
+      let wakeLockWanted = false;
+      let tickInterval = null;
+      let toastTimer = null;
+      let cachedArabicVoice = null;
+
+      // DOM elements
+      const metaThemeColor = document.getElementById('metaThemeColor');
+      const headerModeLabel = document.getElementById('headerModeLabel');
+      const taskForm = document.getElementById('taskForm');
+      const taskTitleInput = document.getElementById('taskTitle');
+      const intervalValueInput = document.getElementById('intervalValue');
+      const intervalUnitSelect = document.getElementById('intervalUnit');
+      const targetTimeInput = document.getElementById('targetTime');
+      const taskListEl = document.getElementById('taskList');
+
+      const statActiveEl = document.getElementById('statActive');
+      const statDoneEl = document.getElementById('statDone');
+      const statStudySessionsEl = document.getElementById('statStudySessions');
+      const countAllEl = document.getElementById('countAll');
+      const countActiveEl = document.getElementById('countActive');
+      const countDoneEl = document.getElementById('countDone');
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const notifToggleBtn = document.getElementById('notifToggleBtn');
+      const clearDoneBtn = document.getElementById('clearDoneBtn');
+
+      const ringtoneSelect = document.getElementById('ringtoneSelect');
+      const testSoundBtn = document.getElementById('testSoundBtn');
+      const voiceToggleBtn = document.getElementById('voiceToggleBtn');
+      const voiceStatusNote = document.getElementById('voiceStatusNote');
+      const wakeLockBtn = document.getElementById('wakeLockBtn');
+
+      const studySubjectInput = document.getElementById('studySubjectInput');
+      const studyRing = document.getElementById('studyRing');
+      const studyTimeDisplay = document.getElementById('studyTimeDisplay');
+      const studyPhaseLabel = document.getElementById('studyPhaseLabel');
+      const studyStartPauseBtn = document.getElementById('studyStartPauseBtn');
+      const studyResetBtn = document.getElementById('studyResetBtn');
+      const customStudyMin = document.getElementById('customStudyMin');
+      const applyCustomStudyBtn = document.getElementById('applyCustomStudyBtn');
+      const studySessionBadge = document.getElementById('studySessionBadge');
+
+      const modeOverlay = document.getElementById('modeOverlay');
+      const overlayClock = document.getElementById('overlayClock');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlaySub = document.getElementById('overlaySub');
+      const exitOverlayBtn = document.getElementById('exitOverlayBtn');
+
+      const reminderModal = document.getElementById('reminderModal');
+      const modalReminderCount = document.getElementById('modalReminderCount');
+      const modalQuestionTitle = document.getElementById('modalQuestionTitle');
+      const modalTaskName = document.getElementById('modalTaskName');
+      const modalSubText = document.getElementById('modalSubText');
+      const btnYesDone = document.getElementById('btnYesDone');
+      const btnNoLater = document.getElementById('btnNoLater');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmClearYes = document.getElementById('confirmClearYes');
+      const confirmClearNo = document.getElementById('confirmClearNo');
+      const toastEl = document.getElementById('toast');
+      const newContactInput = document.getElementById('newContactInput');
+      const addContactBtn = document.getElementById('addContactBtn');
+      const contactStrip = document.getElementById('contactStrip');
+      const activeContactName = document.getElementById('activeContactName');
+      const activeRoomCode = document.getElementById('activeRoomCode');
+      const chatBox = document.getElementById('chatBox');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const clearChatBtn = document.getElementById('clearChatBtn');
+      const startVoiceCallBtn = document.getElementById('startVoiceCallBtn');
+      const startVideoCallBtn = document.getElementById('startVideoCallBtn');
+      const callOverlay = document.getElementById('callOverlay');
+      const callNetworkLabel = document.getElementById('callNetworkLabel');
+      const callAvatar = document.getElementById('callAvatar');
+      const callContactTitle = document.getElementById('callContactTitle');
+      const callStatusText = document.getElementById('callStatusText');
+      const callRemoteVideo = document.getElementById('callRemoteVideo');
+      const callRemoteAudio = document.getElementById('callRemoteAudio');
+      const callVideoPreview = document.getElementById('callVideoPreview');
+      const callMuteBtn = document.getElementById('callMuteBtn');
+      const callSpeakerBtn = document.getElementById('callSpeakerBtn');
+      const callCamBtn = document.getElementById('callCamBtn');
+      const callHangupBtn = document.getElementById('callHangupBtn');
+      let callTimerId = null;
+      let callElapsedSec = 0;
+      let callRingTimeout = null;
+      let callMuted = false;
+      let callSpeaker = true;
+      let callCamOn = false;
+      let activeMediaStream = null;
+      const p2pStatusBadge = document.getElementById('p2pStatusBadge');
+      const p2pCreateOfferBtn = document.getElementById('p2pCreateOfferBtn');
+      const p2pAcceptCodeBtn = document.getElementById('p2pAcceptCodeBtn');
+      const p2pCopyCodeBtn = document.getElementById('p2pCopyCodeBtn');
+      const p2pDisconnectBtn = document.getElementById('p2pDisconnectBtn');
+      const p2pCodeBox = document.getElementById('p2pCodeBox');
+      const wsUrlInput = document.getElementById('wsUrlInput');
+      const wsConnectBtn = document.getElementById('wsConnectBtn');
+      const senderTabId = uid();
+      let bcChannel = null;
+      let rtcPeer = null;
+      let rtcChannel = null;
+      let wsConn = null;
+      const myDeviceNameInput = document.getElementById('myDeviceNameInput');
+      const myDeviceIdLabel = document.getElementById('myDeviceIdLabel');
+      const toggleDiscoverableBtn = document.getElementById('toggleDiscoverableBtn');
+      const discoverableBadge = document.getElementById('discoverableBadge');
+      const scanDevicesBtn = document.getElementById('scanDevicesBtn');
+      const btEnableBtn = document.getElementById('btEnableBtn');
+      const btScanBtn = document.getElementById('btScanBtn');
+      const clearDeniedBtn = document.getElementById('clearDeniedBtn');
+      const discoveredList = document.getElementById('discoveredList');
+      const permissionModal = document.getElementById('permissionModal');
+      const permRequesterName = document.getElementById('permRequesterName');
+      const permRequesterMeta = document.getElementById('permRequesterMeta');
+      const permAllowBtn = document.getElementById('permAllowBtn');
+      const permDenyBtn = document.getElementById('permDenyBtn');
+      let discoveredPeers = {}; // peerTabId -> { senderId, deviceId, name, lastSeen, status: 'idle'|'pending'|'connected'|'denied' }
+      let incomingPermissionQueue = [];
+      let activePermissionReq = null;
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function normalizeDigits(str) {
+        return String(str ?? '')
+          .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+          .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+          .trim();
+      }
+
+      function parsePositiveInt(raw) {
+        const cleaned = normalizeDigits(raw).replace(/[^0-9]/g, '');
+        if (!cleaned) return null;
+        const n = parseInt(cleaned, 10);
+        return Number.isFinite(n) && n >= 1 ? Math.min(n, 999) : null;
+      }
+
+      function toSeconds(val, unit) {
+        const n = parsePositiveInt(val) || 1;
+        if (unit === 'hour') return n * 3600;
+        if (unit === 'min') return n * 60;
+        return n;
+      }
+
+      function formatIntervalLabel(sec) {
+        if (sec % 3600 === 0) {
+          const h = sec / 3600;
+          return h === 1 ? 'كل ساعة' : (h === 2 ? 'كل ساعتين' : `كل ${h} ساعة`);
+        }
+        if (sec % 60 === 0) {
+          const m = sec / 60;
+          return m === 1 ? 'كل دقيقة' : (m === 2 ? 'كل دقيقتين' : `كل ${m} دقيقة`);
+        }
+        return `كل ${sec} ثانية`;
+      }
+
+      function formatCountdown(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const pad = (x) => String(x).padStart(2, '0');
+        return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('iraqi_task_reminder_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.tasks)) {
+              state.tasks = parsed.tasks;
+              state.filter = parsed.filter || 'all';
+              state.activeView = parsed.activeView || 'tasks';
+              state.activeMode = MODE_META[parsed.activeMode] ? parsed.activeMode : 'normal';
+              state.soundEnabled = parsed.soundEnabled !== false;
+              state.ringtone = parsed.ringtone || 'loud';
+              state.voiceEnabled = Boolean(parsed.voiceEnabled);
+              state.totalReminders = Number(parsed.totalReminders) || 0;
+              state.studySessions = Number(parsed.studySessions) || 0;
+              state.studyFocusMin = Number(parsed.studyFocusMin) || 25;
+              state.studyBreakMin = Number(parsed.studyBreakMin) || 5;
+              state.commNet = parsed.commNet === 'local' ? 'local' : 'online';
+              state.contacts = Array.isArray(parsed.contacts) ? parsed.contacts : [];
+              state.activeContactId = parsed.activeContactId || null;
+              state.messages = (parsed.messages && typeof parsed.messages === 'object') ? parsed.messages : {};
+              state.myDeviceName = parsed.myDeviceName || '';
+              state.myDeviceId = parsed.myDeviceId || '';
+              state.discoverable = parsed.discoverable !== false;
+              state.approvedPeerIds = Array.isArray(parsed.approvedPeerIds) ? parsed.approvedPeerIds : [];
+              ensureDeviceIdentity();
+              ensureDefaultContacts();
+              return;
+            }
+          }
+        } catch (e) {}
+
+        const now = Date.now();
+        state.tasks = [
+          {
+            id: uid(),
+            title: 'أشرب كوب مي (مثال — جرّب زر "اسألني الآن")',
+            intervalSec: 900,
+            targetTime: '',
+            status: 'active',
+            nextTriggerAt: now + 900 * 1000,
+            remainingPausedSec: 900,
+            reminderCount: 0,
+            createdAt: now
+          },
+          {
+            id: uid(),
+            title: 'أراجع ملاحظات الدراسة أو الشغل',
+            intervalSec: 1800,
+            targetTime: '',
+            status: 'paused',
+            nextTriggerAt: null,
+            remainingPausedSec: 1800,
+            reminderCount: 0,
+            createdAt: now
+          }
+        ];
+        ensureDeviceIdentity();
+        ensureDefaultContacts();
+        saveState();
+      }
+
+      function ensureDeviceIdentity() {
+        if (!state.myDeviceId) {
+          state.myDeviceId = 'DEV-' + String(Math.floor(1000 + Math.random() * 8999));
+        }
+        if (!state.myDeviceName) {
+          state.myDeviceName = 'جهازي ' + state.myDeviceId.slice(-4);
+        }
+      }
+
+      function ensureDefaultContacts() {
+        if (!Array.isArray(state.contacts) || state.contacts.length === 0) {
+          state.contacts = [
+            { id: 'c_study', name: 'غرفة الدراسة', code: 'DR-101', icon: '📚' },
+            { id: 'c_family', name: 'العائلة', code: 'FM-202', icon: '🏠' }
+          ];
+          state.activeContactId = 'c_study';
+          state.messages = {
+            c_study: [
+              { side: 'other', text: 'أهلاً! هذه محادثة تجريبية محفوظة محلياً على جهازك. تكدر تكتب ملاحظاتك أو تجرب زر المكالمة فوق.', time: '12:00' }
+            ]
+          };
+        }
+        if (!state.activeContactId || !state.contacts.some((c) => c.id === state.activeContactId)) {
+          state.activeContactId = state.contacts[0].id;
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 3000);
+      }
+
+      /* ============ AUDIO & SMART ARABIC SPEECH ============ */
+      function ensureAudioCtx() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playChime(type) {
+        if (!state.soundEnabled || state.activeMode === 'theater') return;
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (type === 'success') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+              gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+              gain.gain.exponentialRampToValueAtTime(0.26, now + idx * 0.1 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.24);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.1);
+              osc.stop(now + idx * 0.1 + 0.26);
+            });
+            return;
+          }
+
+          const tone = state.ringtone || 'loud';
+          if (tone === 'loud') {
+            [880, 1174.66, 880, 1174.66].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'square';
+              const start = now + idx * 0.18;
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.exponentialRampToValueAtTime(0.22, start + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.16);
+            });
+          } else if (tone === 'bell') {
+            [784, 1046.5].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              const start = now + idx * 0.22;
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.exponentialRampToValueAtTime(0.32, start + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.58);
+            });
+          } else if (tone === 'soft') {
+            [440, 554.37].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              const start = now + idx * 0.3;
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.exponentialRampToValueAtTime(0.11, start + 0.05);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.68);
+            });
+          } else {
+            [987.77, 1318.5, 987.77].forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sawtooth';
+              const start = now + idx * 0.11;
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.exponentialRampToValueAtTime(0.18, start + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + 0.095);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.1);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function detectArabicVoice() {
+        try {
+          if (!('speechSynthesis' in window)) {
+            cachedArabicVoice = null;
+            voiceStatusNote.innerHTML = '⚠️ النطق العربي (تحويل النص إلى كلام) غير مدعوم بهذا المتصفح/المعاينة — صوت المنبه والجرس يشتغل بشكل طبيعي 100%.';
+            return;
+          }
+          const voices = window.speechSynthesis.getVoices() || [];
+          const arExact = voices.find((v) => /^ar-iq/i.test(v.lang));
+          const arAny = arExact || voices.find((v) => /^ar/i.test(v.lang));
+          cachedArabicVoice = arAny || null;
+
+          if (cachedArabicVoice) {
+            voiceStatusNote.innerHTML = `✅ تم العثور على صوت عربي على جهازك (<strong>${escapeHtml(cachedArabicVoice.name)}</strong>). فعّل زر «نطق عربي» وراح يقرألك اسم المهمة.`;
+          } else if (voices.length === 0) {
+            voiceStatusNote.innerHTML = 'ℹ️ النطق العربي يحتاج حزمة صوت عربي في إعدادات جهازك (Google Speech Services) أو متصفح Chrome على الموبايل. حالياً <strong>صوت المنبه المتكرر</strong> شغّال بدون حاجة لأي صوت إضافي.';
+          } else {
+            voiceStatusNote.innerHTML = '⚠️ جهازك/متصفحك حالياً ما بيه صوت عربي مثبّت (موجود فقط أصوات غير عربية). عند تحويله لـ APK على أندرويد ثبّت اللغة العربية في <strong>Text-to-speech</strong> حتى ينطق.';
+          }
+        } catch (e) {
+          voiceStatusNote.innerHTML = 'ℹ️ النطق العربي غير متاح هنا، لكن صوت المنبه والجرس شغّال.';
+        }
+      }
+
+      function speakPrompt(text) {
+        if (!state.soundEnabled || !state.voiceEnabled || state.activeMode === 'theater') return;
+        try {
+          if (!('speechSynthesis' in window)) return;
+          if (!cachedArabicVoice) detectArabicVoice();
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          if (cachedArabicVoice) {
+            utter.voice = cachedArabicVoice;
+            utter.lang = cachedArabicVoice.lang;
+          } else {
+            utter.lang = 'ar-SA';
+          }
+          utter.rate = 0.95;
+          utter.volume = 1;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function stopAlarmLoop() {
+        if (alarmLoopTimer) {
+          clearInterval(alarmLoopTimer);
+          alarmLoopTimer = null;
+        }
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+
+      function startAlarmLoop(spokenText) {
+        stopAlarmLoop();
+        if (!state.soundEnabled || state.activeMode === 'theater') return;
+        playChime('alert');
+        if (state.voiceEnabled && spokenText) speakPrompt(spokenText);
+        alarmLoopTimer = setInterval(() => {
+          if (!activeModalTaskId && !activeModalIsStudy) {
+            stopAlarmLoop();
+            return;
+          }
+          if (!state.soundEnabled || state.activeMode === 'theater') {
+            stopAlarmLoop();
+            return;
+          }
+          playChime('alert');
+          vibrateDevice();
+        }, state.ringtone === 'soft' ? 3200 : 2300);
+      }
+
+      function vibrateDevice() {
+        if (state.activeMode === 'theater' || state.activeMode === 'sleep') return;
+        try {
+          if (navigator.vibrate) navigator.vibrate([220, 120, 220]);
+        } catch (e) {}
+      }
+
+      function sendDeviceNotification(title, body) {
+        if (state.activeMode === 'theater') return;
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification(title, { body });
+          }
+        } catch (e) {}
+      }
+
+      /* ============ WAKE LOCK ============ */
+      function updateWakeLockUi() {
+        wakeLockBtn.classList.toggle('active', wakeLockWanted);
+        wakeLockBtn.textContent = wakeLockWanted ? '🔆 الشاشة تبقى شغالة' : '🔆 إبقاء الشاشة شغالة';
+      }
+
+      async function requestWakeLock(silent) {
+        try {
+          if (!('wakeLock' in navigator)) {
+            wakeLockWanted = false;
+            updateWakeLockUi();
+            if (!silent) showToast('متصفحك ما يدعم تثبيت الشاشة تلقائياً');
+            return;
+          }
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          wakeLockWanted = true;
+          updateWakeLockUi();
+          if (!silent) showToast('تم تفعيل إبقاء الشاشة شغالة 🔆');
+        } catch (e) {
+          wakeLockWanted = false;
+          updateWakeLockUi();
+          if (!silent) showToast('ما كدرنا نثبت الشاشة حالياً');
+        }
+      }
+
+      async function releaseWakeLock(silent) {
+        wakeLockWanted = false;
+        try {
+          if (wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (e) {}
+        updateWakeLockUi();
+        if (!silent) showToast('تم إلغاء تثبيت الشاشة');
+      }
+
+      /* ============ VIEWS & MODES ============ */
+      function switchView(viewName) {
+        state.activeView = viewName;
+        saveState();
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('active', sec.id === `view-${viewName}`);
+        });
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+      }
+
+      function updateOverlayClock() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        overlayClock.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      }
+
+      function applyMode(modeKey, showFeedback) {
+        const key = MODE_META[modeKey] ? modeKey : 'normal';
+        state.activeMode = key;
+        document.body.setAttribute('data-mode', key);
+        headerModeLabel.textContent = MODE_META[key].label;
+        if (metaThemeColor) metaThemeColor.setAttribute('content', MODE_META[key].themeColor);
+
+        document.querySelectorAll('.mode-card').forEach((c) => {
+          c.classList.toggle('active', c.dataset.modePick === key);
+        });
+
+        modeOverlay.classList.remove('open', 'sleep-style', 'theater-style');
+
+        if (key === 'sleep') {
+          state.ringtone = 'soft';
+          ringtoneSelect.value = 'soft';
+          state.soundEnabled = true;
+          updateSoundIcon();
+          updateOverlayClock();
+          overlayTitle.textContent = '🌙 وضع النوم';
+          overlaySub.textContent = 'الشاشة معتمة ومريحة للعين مع نغمة هادئة جداً عند التذكير.';
+          modeOverlay.classList.add('open', 'sleep-style');
+          if (showFeedback) showToast('تم تفعيل وضع النوم داخل التطبيق 🌙');
+        } else if (key === 'theater') {
+          state.soundEnabled = false;
+          stopAlarmLoop();
+          updateSoundIcon();
+          updateOverlayClock();
+          overlayTitle.textContent = '🎬 وضع المسرح';
+          overlaySub.textContent = 'الشاشة سوداء والصوت والاهتزاز مكتومان بالكامل.';
+          modeOverlay.classList.add('open', 'theater-style');
+          if (showFeedback) showToast('تم تفعيل وضع المسرح — كتم كامل 🎬');
+        } else if (key === 'study') {
+          state.ringtone = 'bell';
+          ringtoneSelect.value = 'bell';
+          state.soundEnabled = true;
+          updateSoundIcon();
+          requestWakeLock(true);
+          switchView('study');
+          if (showFeedback) showToast('تم تفعيل وضع الدراسة — بالتوفيق 📚');
+        } else if (key === 'work') {
+          state.ringtone = 'loud';
+          ringtoneSelect.value = 'loud';
+          state.soundEnabled = true;
+          updateSoundIcon();
+          switchView('tasks');
+          if (showFeedback) showToast('تم تفعيل وضع العمل والتركيز 💼');
+        } else if (key === 'workout') {
+          state.ringtone = 'fast';
+          ringtoneSelect.value = 'fast';
+          state.soundEnabled = true;
+          updateSoundIcon();
+          requestWakeLock(true);
+          if (showFeedback) showToast('تم تفعيل وضع الرياضة — يلا بطل 🏃');
+        } else {
+          state.soundEnabled = true;
+          updateSoundIcon();
+          if (showFeedback) showToast('رجعنا للوضع العادي ⚡');
+        }
+
+        saveState();
+      }
+
+      /* ============ STUDY / FOCUS TIMER ============ */
+      function renderStudyTimer() {
+        studyTimeDisplay.textContent = formatCountdown(studyRemainingSec);
+        studyPhaseLabel.textContent = studyPhase === 'focus' ? 'جلسة تركيز' : 'وقت استراحة';
+        studyStartPauseBtn.textContent = studyRunning ? '⏸️ إيقاف مؤقت' : '▶️ ابدأ';
+        studySessionBadge.textContent = String(state.studySessions);
+        statStudySessionsEl.textContent = String(state.studySessions);
+
+        const ratio = studyDurationSec > 0 ? (studyRemainingSec / studyDurationSec) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, ratio)));
+        studyRing.setAttribute('stroke-dashoffset', offset.toFixed(2));
+        studyRing.setAttribute('stroke', studyPhase === 'focus' ? 'var(--primary)' : 'var(--success)');
+
+        document.querySelectorAll('.phase-pill').forEach((p) => {
+          p.classList.toggle('active', p.dataset.phase === studyPhase);
+        });
+      }
+
+      function setStudyPhase(phase, resetRunning) {
+        studyPhase = phase;
+        if (resetRunning) {
+          studyRunning = false;
+          studyEndAt = null;
+        }
+        const mins = phase === 'focus' ? state.studyFocusMin : state.studyBreakMin;
+        studyDurationSec = Math.max(1, mins) * 60;
+        studyRemainingSec = studyDurationSec;
+        renderStudyTimer();
+      }
+
+      function openStudyDoneModal() {
+        activeModalIsStudy = true;
+        activeModalTaskId = null;
+        const subj = studySubjectInput.value.trim() || 'جلسة الدراسة';
+        if (studyPhase === 'focus') {
+          state.studySessions += 1;
+          saveState();
+          modalReminderCount.textContent = `أنجزت الجلسة رقم ${state.studySessions} 🎉`;
+          modalQuestionTitle.textContent = 'كملت جلسة الدراسة؟';
+          modalTaskName.textContent = subj;
+          modalSubText.textContent = `اختر «نعم، سويتها» حتى تبدأ استراحة (${state.studyBreakMin} د)، أو «لا، بعدني» حتى تعيد التركيز.`;
+        } else {
+          modalReminderCount.textContent = 'خلصت الاستراحة ☕';
+          modalQuestionTitle.textContent = 'جاهز ترجع للدراسة؟';
+          modalTaskName.textContent = subj;
+          modalSubText.textContent = `اختر «نعم، سويتها» للبدء بجلسة تركيز جديدة (${state.studyFocusMin} د).`;
+        }
+        reminderModal.classList.add('open');
+        startAlarmLoop(studyPhase === 'focus' ? `خلصت جلسة ${subj}، كملتها؟` : 'خلصت الاستراحة، جاهز ترجع للدراسة؟');
+        vibrateDevice();
+        sendDeviceNotification(modalQuestionTitle.textContent, subj);
+        renderStudyTimer();
+      }
+
+      /* ============ TASKS & UI ============ */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function updateSoundIcon() {
+        soundIconOn.style.display = state.soundEnabled ? 'block' : 'none';
+        soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
+        soundToggleBtn.classList.toggle('muted', !state.soundEnabled);
+      }
+
+      function updateVoiceUi() {
+        voiceToggleBtn.classList.toggle('active', state.voiceEnabled);
+        voiceToggleBtn.textContent = state.voiceEnabled ? '🗣️ نطق عربي: شغّال' : '🗣️ نطق عربي: متوقف';
+      }
+
+      function updateStats() {
+        const activeCount = state.tasks.filter((t) => t.status !== 'completed').length;
+        const doneCount = state.tasks.filter((t) => t.status === 'completed').length;
+        statActiveEl.textContent = String(activeCount);
+        statDoneEl.textContent = String(doneCount);
+        statStudySessionsEl.textContent = String(state.studySessions);
+
+        countAllEl.textContent = String(state.tasks.length);
+        countActiveEl.textContent = String(activeCount);
+        countDoneEl.textContent = String(doneCount);
+        clearDoneBtn.disabled = doneCount === 0;
+      }
+
+      function renderTasks() {
+        updateStats();
+        const now = Date.now();
+        const filtered = state.tasks.filter((t) => {
+          if (state.filter === 'active') return t.status !== 'completed';
+          if (state.filter === 'completed') return t.status === 'completed';
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          taskListEl.innerHTML = `
+            <div class="card empty-state">
+              <div class="empty-icon">📝</div>
+              <div style="font-weight:700; color:var(--text); margin-bottom:4px">ماكو مهام هنا بعد</div>
+              <div style="font-size:0.84rem">اكتب أي مهمة فوق وحدد الوقت وراح أذكّرك بيها كل شوية.</div>
+            </div>
+          `;
+          return;
+        }
+
+        taskListEl.innerHTML = filtered.map((task) => {
+          const isDone = task.status === 'completed';
+          const isPaused = task.status === 'paused';
+          const isDue = activeModalTaskId === task.id || reminderQueue.includes(task.id);
+
+          let remainingSec = 0;
+          if (!isDone) {
+            remainingSec = isPaused
+              ? (task.remainingPausedSec ?? task.intervalSec)
+              : Math.max(0, (task.nextTriggerAt - now) / 1000);
+          }
+
+          const pct = isDone
+            ? 100
+            : Math.min(100, Math.max(0, ((task.intervalSec - remainingSec) / Math.max(1, task.intervalSec)) * 100));
+
+          const badgeClass = isDone ? 'badge-done' : (isPaused ? 'badge-paused' : 'badge-active');
+          const badgeText = isDone ? 'مكتملة ✅' : (isPaused ? 'متوقفة' : 'شغّالة');
+
+          return `
+            <article class="task-card ${isDone ? 'completed' : ''} ${isPaused ? 'paused' : ''} ${isDue ? 'due-now' : ''}" data-id="${task.id}">
+              <div class="task-head">
+                <h3 class="task-name">${escapeHtml(task.title)}</h3>
+                <span class="badge ${badgeClass}">${badgeText}</span>
+              </div>
+
+              <div class="task-meta">
+                <span>⏱️ ${escapeHtml(formatIntervalLabel(task.intervalSec))}</span>
+                ${task.targetTime ? `<span>🕒 ${escapeHtml(task.targetTime)}</span>` : ''}
+                <span>🔔 تذكيرات: ${task.reminderCount}</span>
+              </div>
+
+              ${!isDone ? `
+                <div class="timer-row">
+                  <div class="timer-display" data-timer="${task.id}">${formatCountdown(remainingSec)}</div>
+                  <div class="progress-wrap">
+                    <div class="progress-bar" data-progress="${task.id}" style="width:${pct.toFixed(1)}%"></div>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div class="task-actions">
+                ${!isDone ? `
+                  <button type="button" class="action-btn" data-action="toggle" data-id="${task.id}">
+                    ${isPaused ? '▶️ استئناف' : '⏸️ إيقاف'}
+                  </button>
+                  <button type="button" class="action-btn ask" data-action="ask" data-id="${task.id}">
+                    🔔 اسألني الآن
+                  </button>
+                ` : `
+                  <button type="button" class="action-btn" data-action="reopen" data-id="${task.id}">
+                    ↩️ إعادة فتح
+                  </button>
+                `}
+                <button type="button" class="action-btn del" data-action="delete" data-id="${task.id}" title="حذف" aria-label="حذف المهمة">
+                  🗑️
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function enqueueReminder(taskId) {
+        const task = state.tasks.find((t) => t.id === taskId);
+        if (!task || task.status === 'completed') return;
+        if (activeModalTaskId === taskId || reminderQueue.includes(taskId)) return;
+
+        task.reminderCount += 1;
+        state.totalReminders += 1;
+        saveState();
+
+        reminderQueue.push(taskId);
+        if (!activeModalTaskId && !activeModalIsStudy) {
+          openNextReminder();
+        }
+        renderTasks();
+      }
+
+      function openNextReminder() {
+        while (reminderQueue.length > 0) {
+          const nextId = reminderQueue.shift();
+          const task = state.tasks.find((t) => t.id === nextId);
+          if (task && task.status !== 'completed') {
+            activeModalIsStudy = false;
+            activeModalTaskId = task.id;
+            modalReminderCount.textContent = `تذكير رقم ${task.reminderCount}`;
+            modalQuestionTitle.textContent = 'سويتها لو بعدك؟';
+            modalTaskName.textContent = task.title;
+            modalSubText.textContent = `إذا اخترت «لا، بعدني» راح أذكّرك مرة ثانية (${formatIntervalLabel(task.intervalSec)}).`;
+            reminderModal.classList.add('open');
+            startAlarmLoop(`سويتها لو بعدك؟ ${task.title}`);
+            vibrateDevice();
+            sendDeviceNotification('سويتها لو بعدك؟', task.title);
+            renderTasks();
+            return;
+          }
+        }
+        activeModalTaskId = null;
+        activeModalIsStudy = false;
+        reminderModal.classList.remove('open');
+        renderTasks();
+      }
+
+      function handleAnswerYes() {
+        stopAlarmLoop();
+        if (activeModalIsStudy) {
+          activeModalIsStudy = false;
+          reminderModal.classList.remove('open');
+          playChime('success');
+          if (studyPhase === 'focus') {
+            setStudyPhase('break', true);
+            showToast('عاشت إيدك! خذ استراحة هسه ☕');
+          } else {
+            setStudyPhase('focus', true);
+            showToast('يلا نرجع لجلسة دراسة جديدة 📚');
+          }
+          setTimeout(openNextReminder, 180);
+          return;
+        }
+        if (!activeModalTaskId) return;
+        const task = state.tasks.find((t) => t.id === activeModalTaskId);
+        if (task) {
+          task.status = 'completed';
+          task.nextTriggerAt = null;
+          task.remainingPausedSec = 0;
+          saveState();
+          playChime('success');
+          showToast('عاشت إيدك! تمت المهمة بنجاح ✅');
+        }
+        activeModalTaskId = null;
+        reminderModal.classList.remove('open');
+        setTimeout(openNextReminder, 180);
+      }
+
+      function handleAnswerNo(customSnoozeSec) {
+        stopAlarmLoop();
+        if (activeModalIsStudy) {
+          activeModalIsStudy = false;
+          reminderModal.classList.remove('open');
+          if (customSnoozeSec) {
+            studyDurationSec = customSnoozeSec;
+            studyRemainingSec = customSnoozeSec;
+            studyRunning = true;
+            studyEndAt = Date.now() + customSnoozeSec * 1000;
+            renderStudyTimer();
+            showToast(`تأجيل سريع ${formatIntervalLabel(customSnoozeSec)} ⏳`);
+          } else {
+            setStudyPhase(studyPhase, true);
+            showToast('تمام، عدنا ضبط المؤقت من جديد');
+          }
+          setTimeout(openNextReminder, 180);
+          return;
+        }
+        if (!activeModalTaskId) return;
+        const task = state.tasks.find((t) => t.id === activeModalTaskId);
+        if (task) {
+          const delaySec = customSnoozeSec || task.intervalSec;
+          task.status = 'active';
+          task.nextTriggerAt = Date.now() + delaySec * 1000;
+          task.remainingPausedSec = delaySec;
+          saveState();
+          showToast(`تمام، راح أذكّرك مرة ثانية ${formatIntervalLabel(delaySec)} ⏳`);
+        }
+        activeModalTaskId = null;
+        reminderModal.classList.remove('open');
+        setTimeout(openNextReminder, 180);
+      }
+
+      function updateTick() {
+        const now = Date.now();
+
+        if (modeOverlay.classList.contains('open')) {
+          updateOverlayClock();
+        }
+
+        // Tasks tick
+        state.tasks.forEach((task) => {
+          if (task.status !== 'active') return;
+          if (!task.nextTriggerAt) {
+            task.nextTriggerAt = now + task.intervalSec * 1000;
+            return;
+          }
+          const remSec = (task.nextTriggerAt - now) / 1000;
+          if (remSec <= 0) {
+            if (activeModalTaskId !== task.id && !reminderQueue.includes(task.id)) {
+              task.nextTriggerAt = now + task.intervalSec * 1000;
+              enqueueReminder(task.id);
+            }
+          } else {
+            const tEl = document.querySelector(`[data-timer="${task.id}"]`);
+            const pEl = document.querySelector(`[data-progress="${task.id}"]`);
+            if (tEl) tEl.textContent = formatCountdown(remSec);
+            if (pEl) {
+              const pct = Math.min(100, Math.max(0, ((task.intervalSec - remSec) / Math.max(1, task.intervalSec)) * 100));
+              pEl.style.width = `${pct.toFixed(1)}%`;
+            }
+          }
+        });
+
+        // Study timer tick
+        if (studyRunning && studyEndAt) {
+          const rem = (studyEndAt - now) / 1000;
+          if (rem <= 0) {
+            studyRunning = false;
+            studyEndAt = null;
+            studyRemainingSec = 0;
+            renderStudyTimer();
+            openStudyDoneModal();
+          } else {
+            studyRemainingSec = rem;
+            renderStudyTimer();
+          }
+        }
+      }
+
+      /* ============ EVENTS ============ */
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ensureAudioCtx();
+          switchView(btn.dataset.view);
+        });
+      });
+
+      document.querySelectorAll('.mode-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          ensureAudioCtx();
+          applyMode(card.dataset.modePick, true);
+        });
+      });
+
+      exitOverlayBtn.addEventListener('click', () => {
+        applyMode('normal', true);
+      });
+
+      document.querySelectorAll('.preset-chips .chip[data-val]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.preset-chips .chip[data-val]').forEach((c) => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          intervalValueInput.value = chip.dataset.val;
+          intervalUnitSelect.value = chip.dataset.unit;
+        });
+      });
+
+      [intervalValueInput, intervalUnitSelect].forEach((el) => {
+        el.addEventListener('input', () => {
+          document.querySelectorAll('.preset-chips .chip[data-val]').forEach((c) => c.classList.remove('selected'));
+        });
+      });
+
+      taskForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ensureAudioCtx();
+        const title = taskTitleInput.value.trim();
+        if (!title) {
+          showToast('اكتب اسم المهمة أولاً ✍️');
+          taskTitleInput.focus();
+          return;
+        }
+
+        const parsedInterval = parsePositiveInt(intervalValueInput.value);
+        if (parsedInterval === null) {
+          showToast('اكتب رقم صحيح للوقت (مثلاً: 15 أو ١٥) ⏱️');
+          intervalValueInput.focus();
+          return;
+        }
+
+        intervalValueInput.value = String(parsedInterval);
+        const intervalSec = toSeconds(parsedInterval, intervalUnitSelect.value);
+        const now = Date.now();
+        state.tasks.unshift({
+          id: uid(),
+          title,
+          intervalSec,
+          targetTime: targetTimeInput.value || '',
+          status: 'active',
+          nextTriggerAt: now + intervalSec * 1000,
+          remainingPausedSec: intervalSec,
+          reminderCount: 0,
+          createdAt: now
+        });
+
+        saveState();
+        taskTitleInput.value = '';
+        targetTimeInput.value = '';
+        state.filter = state.filter === 'completed' ? 'all' : state.filter;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === state.filter));
+        renderTasks();
+        showToast(`انضافت المهمة! راح أذكّرك ${formatIntervalLabel(intervalSec)} 🔔`);
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTasks();
+        });
+      });
+
+      taskListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        ensureAudioCtx();
+
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        const task = state.tasks.find((t) => t.id === id);
+        if (!task) return;
+
+        if (action === 'toggle') {
+          if (task.status === 'active') {
+            task.status = 'paused';
+            task.remainingPausedSec = Math.max(1, Math.ceil((task.nextTriggerAt - Date.now()) / 1000));
+            task.nextTriggerAt = null;
+            showToast('انوقفت المهمة مؤقتاً ⏸️');
+          } else {
+            task.status = 'active';
+            const rem = task.remainingPausedSec > 0 ? task.remainingPausedSec : task.intervalSec;
+            task.nextTriggerAt = Date.now() + rem * 1000;
+            showToast('استأنفنا العد التنازلي ▶️');
+          }
+          saveState();
+          renderTasks();
+        } else if (action === 'ask') {
+          enqueueReminder(task.id);
+        } else if (action === 'reopen') {
+          task.status = 'active';
+          task.nextTriggerAt = Date.now() + task.intervalSec * 1000;
+          task.remainingPausedSec = task.intervalSec;
+          saveState();
+          renderTasks();
+          showToast('رجعنا المهمة للنشطة ↩️');
+        } else if (action === 'delete') {
+          state.tasks = state.tasks.filter((t) => t.id !== id);
+          reminderQueue = reminderQueue.filter((qId) => qId !== id);
+          if (activeModalTaskId === id) {
+            stopAlarmLoop();
+            activeModalTaskId = null;
+            reminderModal.classList.remove('open');
+            setTimeout(openNextReminder, 150);
+          }
+          saveState();
+          renderTasks();
+          showToast('انحذفت المهمة 🗑️');
+        }
+      });
+
+      // Study events
+      document.querySelectorAll('.phase-pill').forEach((p) => {
+        p.addEventListener('click', () => {
+          setStudyPhase(p.dataset.phase, true);
+        });
+      });
+
+      document.querySelectorAll('.chip[data-study-min]').forEach((c) => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('.chip[data-study-min]').forEach((x) => x.classList.remove('selected'));
+          c.classList.add('selected');
+          state.studyFocusMin = Number(c.dataset.studyMin);
+          state.studyBreakMin = Number(c.dataset.breakMin);
+          customStudyMin.value = String(state.studyFocusMin);
+          saveState();
+          setStudyPhase('focus', true);
+        });
+      });
+
+      applyCustomStudyBtn.addEventListener('click', () => {
+        const rawVal = parsePositiveInt(customStudyMin.value);
+        if (rawVal === null) {
+          showToast('اكتب عدد دقائق صحيح (مثلاً: 25) ⏱️');
+          customStudyMin.focus();
+          return;
+        }
+        const val = Math.max(1, Math.min(240, rawVal));
+        customStudyMin.value = String(val);
+        state.studyFocusMin = val;
+        saveState();
+        document.querySelectorAll('.chip[data-study-min]').forEach((x) => x.classList.remove('selected'));
+        setStudyPhase('focus', true);
+        showToast(`تم ضبط مؤقت الدراسة على ${val} دقيقة`);
+      });
+
+      studyStartPauseBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (studyRunning) {
+          studyRunning = false;
+          studyRemainingSec = Math.max(1, Math.ceil((studyEndAt - Date.now()) / 1000));
+          studyEndAt = null;
+        } else {
+          if (studyRemainingSec <= 0) studyRemainingSec = studyDurationSec;
+          studyRunning = true;
+          studyEndAt = Date.now() + studyRemainingSec * 1000;
+        }
+        renderStudyTimer();
+      });
+
+      studyResetBtn.addEventListener('click', () => {
+        setStudyPhase(studyPhase, true);
+      });
+
+      // Sound / Voice / WakeLock events
+      soundToggleBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        updateSoundIcon();
+        if (state.soundEnabled) {
+          playChime('success');
+          showToast('تم تشغيل صوت التذكير 🔊');
+        } else {
+          stopAlarmLoop();
+          showToast('تم كتم الصوت 🔇');
+        }
+      });
+
+      ringtoneSelect.addEventListener('change', () => {
+        ensureAudioCtx();
+        state.ringtone = ringtoneSelect.value;
+        saveState();
+        playChime('alert');
+      });
+
+      testSoundBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (!state.soundEnabled) {
+          state.soundEnabled = true;
+          updateSoundIcon();
+          saveState();
+        }
+        if (state.activeMode === 'theater') {
+          showToast('أنت الآن في وضع المسرح المكتوم');
+          return;
+        }
+        playChime('alert');
+        vibrateDevice();
+        if (state.voiceEnabled) speakPrompt('تجربة، سويتها لو بعدك؟');
+        showToast('تم تشغيل تجربة الصوت 🔊');
+      });
+
+      voiceToggleBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        state.voiceEnabled = !state.voiceEnabled;
+        saveState();
+        updateVoiceUi();
+        detectArabicVoice();
+        if (state.voiceEnabled) {
+          if (cachedArabicVoice) {
+            speakPrompt('تم تفعيل النطق العربي، سويتها لو بعدك؟');
+            showToast('النطق العربي شغّال 🗣️');
+          } else {
+            showToast('ماكو صوت عربي مثبّت بالمتصفح — المنبه الصوتي شغّال');
+          }
+        } else {
+          showToast('تم إيقاف النطق العربي');
+        }
+      });
+
+      wakeLockBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (wakeLockWanted) releaseWakeLock(false);
+        else requestWakeLock(false);
+      });
+
+      notifToggleBtn.addEventListener('click', () => {
+        if (!('Notification' in window)) {
+          showToast('التذكير راح يطلعلك داخل التطبيق مباشرة ✅');
+          return;
+        }
+        try {
+          if (Notification.permission === 'granted') {
+            showToast('إشعارات الجهاز مفعّلة أصلاً ✅');
+          } else {
+            Notification.requestPermission().then((perm) => {
+              showToast(perm === 'granted' ? 'تم تفعيل إشعارات الجهاز 🔔' : 'التذكير راح يشتغل داخل التطبيق فقط');
+            }).catch(() => {
+              showToast('التذكير راح يطلعلك داخل التطبيق مباشرة ✅');
+            });
+          }
+        } catch (e) {
+          showToast('التذكير راح يطلعلك داخل التطبيق مباشرة ✅');
+        }
+      });
+
+      clearDoneBtn.addEventListener('click', () => {
+        if (state.tasks.filter((t) => t.status === 'completed').length === 0) return;
+        confirmModal.classList.add('open');
+      });
+
+      confirmClearYes.addEventListener('click', () => {
+        state.tasks = state.tasks.filter((t) => t.status !== 'completed');
+        saveState();
+        confirmModal.classList.remove('open');
+        renderTasks();
+        showToast('انمسحت المهام المكتملة');
+      });
+
+      confirmClearNo.addEventListener('click', () => {
+        confirmModal.classList.remove('open');
+      });
+
+      btnYesDone.addEventListener('click', handleAnswerYes);
+      btnNoLater.addEventListener('click', () => handleAnswerNo(null));
+
+      document.querySelectorAll('[data-snooze]').forEach((btn) => {
+        btn.addEventListener('click', () => handleAnswerNo(Number(btn.dataset.snooze)));
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          updateTick();
+          if (wakeLockWanted) requestWakeLock(true);
+        }
+      });
+      window.addEventListener('focus', updateTick);
+      document.addEventListener('pointerdown', () => { ensureAudioCtx(); }, { once: true });
+
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+        window.speechSynthesis.onvoiceschanged = detectArabicVoice;
+      }
+
+      /* ============ CHAT & CALLS ============ */
+      function formatNowHM() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function getActiveContact() {
+        ensureDefaultContacts();
+        return state.contacts.find((c) => c.id === state.activeContactId) || state.contacts[0];
+      }
+
+      function renderComm() {
+        ensureDefaultContacts();
+        const active = getActiveContact();
+        document.querySelectorAll('.comm-switch-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.commNet === state.commNet);
+        });
+
+        contactStrip.innerHTML = state.contacts.map((c) => `
+          <button type="button" class="contact-pill ${c.id === active.id ? 'active' : ''}" data-contact-id="${c.id}">
+            <span>${escapeHtml(c.icon || '👤')}</span>
+            <span>${escapeHtml(c.name)}</span>
+          </button>
+        `).join('');
+
+        activeContactName.textContent = active.name;
+        activeRoomCode.textContent = active.code || 'ROOM';
+
+        const list = Array.isArray(state.messages[active.id]) ? state.messages[active.id] : [];
+        if (list.length === 0) {
+          chatBox.innerHTML = `<div style="text-align:center; color:var(--muted); margin:auto; font-size:0.84rem">ماكو رسائل هنا بعد — ابدأ المحادثة تحت.</div>`;
+        } else {
+          chatBox.innerHTML = list.map((m) => `
+            <div class="msg-bubble ${m.side === 'me' ? 'me' : 'other'}">
+              ${escapeHtml(m.text)}
+              <span class="msg-meta">${escapeHtml(m.time || '')}${m.net === 'local' ? ' • محلي' : ''}</span>
+            </div>
+          `).join('');
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+      }
+
+      function stopMediaStream() {
+        if (activeMediaStream) {
+          try {
+            activeMediaStream.getTracks().forEach((t) => t.stop());
+          } catch (e) {}
+          activeMediaStream = null;
+        }
+        callVideoPreview.srcObject = null;
+        callVideoPreview.classList.remove('show');
+        callRemoteVideo.srcObject = null;
+        callRemoteVideo.classList.remove('show');
+        callRemoteAudio.srcObject = null;
+      }
+
+      async function startCall(isVideo) {
+        ensureAudioCtx();
+        const contact = getActiveContact();
+        callMuted = false;
+        callSpeaker = true;
+        callCamOn = isVideo;
+        callElapsedSec = 0;
+
+        callMuteBtn.classList.remove('active');
+        callSpeakerBtn.classList.add('active');
+        callCamBtn.classList.toggle('active', isVideo);
+
+        const hasNativeBtCall = Boolean(window.AndroidBT && typeof window.AndroidBT.startVoiceCall === 'function');
+        callNetworkLabel.textContent = (state.commNet === 'local' && hasNativeBtCall)
+          ? '🟦 مكالمة بلوتوث مباشرة (APK)'
+          : (state.commNet === 'local'
+              ? '📶 اتصال محلي (يحتاج بناء Android Studio APK للبلوتوث)'
+              : '🌐 عبر الإنترنت (واجهة تجربة محلية — تحتاج خادم WebRTC)');
+        if (hasNativeBtCall && (state.commNet === 'local' || (contact.id && contact.id.startsWith('bt_')))) {
+          try {
+            const addr = contact.code && contact.code.includes(':') ? contact.code : '';
+            window.AndroidBT.startVoiceCall(addr);
+          } catch (e) {}
+        }
+        callAvatar.textContent = contact.icon || '📞';
+        callContactTitle.textContent = contact.name;
+        callStatusText.textContent = 'جاري الرنين...';
+        callOverlay.classList.add('open');
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
+            if (isVideo) {
+              callVideoPreview.srcObject = activeMediaStream;
+              callVideoPreview.classList.add('show');
+            }
+            if (!rtcPeer) {
+              createRtcPeer();
+            }
+            activeMediaStream.getTracks().forEach((track) => {
+              try { rtcPeer.addTrack(track, activeMediaStream); } catch (e) {}
+            });
+            try {
+              const offer = await rtcPeer.createOffer();
+              await rtcPeer.setLocalDescription(offer);
+              await waitForIceComplete(rtcPeer);
+              sendControlPacket({ kind: 'rtc-offer', sdp: rtcPeer.localDescription, isVideo });
+            } catch (e) {}
+          } catch (e) {
+            if (isVideo) {
+              callCamOn = false;
+              callCamBtn.classList.remove('active');
+              showToast('الكاميرا أو المايك غير متاح — تأكد من إعطاء الصلاحية');
+            }
+          }
+        }
+
+        if (state.soundEnabled && state.activeMode !== 'theater') {
+          playChime('bell');
+        }
+
+        clearTimeout(callRingTimeout);
+        clearInterval(callTimerId);
+        callRingTimeout = setTimeout(() => {
+          callStatusText.textContent = '00:00 (واجهة تجريبية)';
+          callTimerId = setInterval(() => {
+            callElapsedSec += 1;
+            callStatusText.textContent = `${formatCountdown(callElapsedSec)} (واجهة تجريبية)`;
+          }, 1000);
+        }, 1600);
+      }
+
+      function endCall() {
+        clearTimeout(callRingTimeout);
+        clearInterval(callTimerId);
+        stopMediaStream();
+        try {
+          if (window.AndroidBT && typeof window.AndroidBT.stopVoiceCall === 'function') {
+            window.AndroidBT.stopVoiceCall();
+          }
+        } catch (e) {}
+        callOverlay.classList.remove('open');
+        showToast('انتهت المكالمة 📵');
+      }
+
+      document.querySelectorAll('.comm-switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.commNet = btn.dataset.commNet;
+          saveState();
+          renderComm();
+          showToast(state.commNet === 'local' ? 'تم التبديل إلى الوضع المحلي (بدون نت) 📶' : 'تم التبديل إلى وضع الإنترنت 🌐');
+        });
+      });
+
+      addContactBtn.addEventListener('click', () => {
+        const name = newContactInput.value.trim();
+        if (!name) {
+          showToast('اكتب اسم الشخص أو الغرفة أولاً');
+          newContactInput.focus();
+          return;
+        }
+        const id = 'c_' + uid();
+        const code = 'RM-' + String(Math.floor(100 + Math.random() * 899));
+        state.contacts.push({ id, name, code, icon: '👤' });
+        state.activeContactId = id;
+        state.messages[id] = [];
+        newContactInput.value = '';
+        saveState();
+        renderComm();
+        showToast(`انضافت محادثة «${name}» ✅`);
+      });
+
+      contactStrip.addEventListener('click', (e) => {
+        const pill = e.target.closest('.contact-pill[data-contact-id]');
+        if (!pill) return;
+        state.activeContactId = pill.dataset.contactId;
+        saveState();
+        renderComm();
+      });
+
+      function renderDiscoveryUi() {
+        myDeviceIdLabel.textContent = state.myDeviceId;
+        if (document.activeElement !== myDeviceNameInput) {
+          myDeviceNameInput.value = state.myDeviceName;
+        }
+        toggleDiscoverableBtn.classList.toggle('active', state.discoverable);
+        toggleDiscoverableBtn.textContent = state.discoverable ? '👁️ مرئي: شغّال' : '🙈 مرئي: متوقف';
+        discoverableBadge.textContent = state.discoverable ? 'مرئي للآخرين' : 'مخفي عن الشبكة';
+        discoverableBadge.classList.toggle('connected', state.discoverable);
+
+        const peers = Object.values(discoveredPeers);
+        if (peers.length === 0) {
+          discoveredList.innerHTML = `<div style="font-size:0.76rem; color:var(--muted); padding:6px 0">ما انلگى جهاز آخر فاتح التطبيق حالياً. افتح نفس الملف بنافذة ثانية أو اتصل بخادم <code>wss://</code> واضغط «بحث».</div>`;
+          return;
+        }
+
+        discoveredList.innerHTML = peers.map((p) => {
+          let actionHtml = `<button type="button" class="mini-btn active" data-peer-req="${escapeHtml(p.senderId)}">طلب اتصال 🔐</button>`;
+          let badgeHtml = '';
+          if (p.status === 'pending') {
+            badgeHtml = `<span class="perm-badge pending">بانتظار الموافقة...</span>`;
+            actionHtml = `<button type="button" class="mini-btn" data-peer-cancel="${escapeHtml(p.senderId)}">إلغاء</button>`;
+          } else if (p.status === 'connected') {
+            badgeHtml = `<span class="perm-badge">مصرّح ومتصل ✅</span>`;
+            actionHtml = `<button type="button" class="mini-btn" style="color:var(--danger)" data-peer-revoke="${escapeHtml(p.senderId)}">إلغاء الصلاحية</button>`;
+          } else if (p.status === 'denied') {
+            badgeHtml = `<span class="perm-badge pending" style="color:var(--danger); background:var(--danger-soft)">تم الرفض</span>`;
+            actionHtml = `<button type="button" class="mini-btn" data-peer-req="${escapeHtml(p.senderId)}">إعادة الطلب</button>`;
+          }
+
+          return `
+            <div class="device-item">
+              <div class="device-info">
+                <div class="device-name">📱 ${escapeHtml(p.name)} ${badgeHtml}</div>
+                <div class="device-id-lbl">${escapeHtml(p.deviceId)}</div>
+              </div>
+              ${actionHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      function showNextPermissionModal() {
+        if (activePermissionReq || incomingPermissionQueue.length === 0) return;
+        activePermissionReq = incomingPermissionQueue.shift();
+        permRequesterName.textContent = `${activePermissionReq.fromName} (${activePermissionReq.fromDeviceId})`;
+        permRequesterMeta.textContent = 'يريد الاتصال بجهازك وتبادل الرسائل داخل التطبيق. توافق تعطيه صلاحية؟';
+        permissionModal.classList.add('open');
+        playChime('bell');
+        vibrateDevice();
+      }
+
+      function ensurePeerContact(deviceId, name) {
+        const cid = 'peer_' + deviceId;
+        let existing = state.contacts.find((c) => c.id === cid);
+        if (!existing) {
+          existing = { id: cid, name: name || deviceId, code: deviceId, icon: '📱' };
+          state.contacts.unshift(existing);
+          if (!Array.isArray(state.messages[cid])) state.messages[cid] = [];
+        } else if (name) {
+          existing.name = name;
+        }
+        state.activeContactId = cid;
+        saveState();
+        renderComm();
+        return cid;
+      }
+
+      function sendControlPacket(packet) {
+        transmitMessage(Object.assign({ senderId: senderTabId, fromDeviceId: state.myDeviceId, fromName: state.myDeviceName }, packet));
+      }
+
+      function handleIncomingMessage(payload) {
+        if (!payload || payload.senderId === senderTabId) return;
+
+        // Handle peer discovery & permission handshake packets
+        if (payload.kind === 'presence-ping') {
+          if (state.discoverable) {
+            sendControlPacket({
+              kind: 'presence-pong',
+              targetSenderId: payload.senderId
+            });
+          }
+          return;
+        }
+
+        if (payload.kind === 'presence-pong') {
+          if (payload.targetSenderId && payload.targetSenderId !== senderTabId) return;
+          const prev = discoveredPeers[payload.senderId];
+          discoveredPeers[payload.senderId] = {
+            senderId: payload.senderId,
+            deviceId: payload.fromDeviceId || 'DEV-PEER',
+            name: payload.fromName || 'جهاز قريب',
+            lastSeen: Date.now(),
+            status: prev ? prev.status : 'idle'
+          };
+          renderDiscoveryUi();
+          return;
+        }
+
+        if (payload.kind === 'connect-request') {
+          if (payload.targetSenderId !== senderTabId) return;
+          incomingPermissionQueue.push(payload);
+          showNextPermissionModal();
+          return;
+        }
+
+        if (payload.kind === 'connect-accept') {
+          if (payload.targetSenderId !== senderTabId) return;
+          discoveredPeers[payload.senderId] = {
+            senderId: payload.senderId,
+            deviceId: payload.fromDeviceId || 'DEV-PEER',
+            name: payload.fromName || 'جهاز قريب',
+            lastSeen: Date.now(),
+            status: 'connected'
+          };
+          if (!state.approvedPeerIds.includes(payload.fromDeviceId)) {
+            state.approvedPeerIds.push(payload.fromDeviceId);
+          }
+          ensurePeerContact(payload.fromDeviceId, payload.fromName);
+          renderDiscoveryUi();
+          playChime('success');
+          showToast(`وافق «${payload.fromName}» على الاتصال! تگدر تراسله هسه ✅`);
+          return;
+        }
+
+        if (payload.kind === 'connect-reject') {
+          if (payload.targetSenderId !== senderTabId) return;
+          if (discoveredPeers[payload.senderId]) {
+            discoveredPeers[payload.senderId].status = 'denied';
+          }
+          renderDiscoveryUi();
+          showToast(`رفض «${payload.fromName}» طلب الاتصال ❌`);
+          return;
+        }
+
+        // Automatic WebRTC call signaling over BroadcastChannel / LAN / Bluetooth / WebSocket
+        if (payload.kind === 'rtc-offer' && payload.sdp) {
+          (async () => {
+            try {
+              const pc = createRtcPeer();
+              await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+              if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                try {
+                  activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: Boolean(payload.isVideo), audio: true });
+                  if (payload.isVideo) {
+                    callVideoPreview.srcObject = activeMediaStream;
+                    callVideoPreview.classList.add('show');
+                  }
+                  activeMediaStream.getTracks().forEach((t) => pc.addTrack(t, activeMediaStream));
+                } catch (e) {}
+              }
+              const answer = await pc.createAnswer();
+              await pc.setLocalDescription(answer);
+              await waitForIceComplete(pc);
+              sendControlPacket({ kind: 'rtc-answer', sdp: pc.localDescription });
+              callContactTitle.textContent = payload.fromName || 'مكالمة واردة';
+              callStatusText.textContent = 'متصل مباشرة ✅';
+              callOverlay.classList.add('open');
+            } catch (e) {}
+          })();
+          return;
+        }
+
+        if (payload.kind === 'rtc-answer' && payload.sdp && rtcPeer) {
+          (async () => {
+            try {
+              await rtcPeer.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+              callStatusText.textContent = 'متصل مباشرة ✅';
+            } catch (e) {}
+          })();
+          return;
+        }
+
+        if (payload.kind === 'connect-revoke') {
+          if (payload.targetSenderId !== senderTabId) return;
+          if (discoveredPeers[payload.senderId]) {
+            discoveredPeers[payload.senderId].status = 'idle';
+          }
+          state.approvedPeerIds = state.approvedPeerIds.filter((id) => id !== payload.fromDeviceId);
+          saveState();
+          renderDiscoveryUi();
+          showToast(`ألغى «${payload.fromName}» صلاحية الاتصال`);
+          return;
+        }
+
+        // Standard chat text message
+        if (!payload.text) return;
+        const fromId = payload.fromDeviceId ? ('peer_' + payload.fromDeviceId) : null;
+        const contactId = (fromId && state.contacts.some((c) => c.id === fromId))
+          ? fromId
+          : (state.contacts.some((c) => c.id === payload.contactId) ? payload.contactId : getActiveContact().id);
+
+        if (!Array.isArray(state.messages[contactId])) state.messages[contactId] = [];
+        state.messages[contactId].push({
+          side: 'other',
+          text: String(payload.text).slice(0, 300),
+          time: payload.time || formatNowHM(),
+          net: payload.net || 'local'
+        });
+        saveState();
+        renderComm();
+        playChime('bell');
+        showToast(`وصلت رسالة من ${payload.fromName || 'جهاز متصل'} 📩`);
+      }
+
+      function setP2PStatus(text, isConnected) {
+        p2pStatusBadge.textContent = text;
+        p2pStatusBadge.classList.toggle('connected', Boolean(isConnected));
+        p2pDisconnectBtn.style.display = (rtcPeer || (wsConn && wsConn.readyState === 1)) ? 'inline-flex' : 'none';
+      }
+
+      function initBroadcastChannel() {
+        try {
+          if ('BroadcastChannel' in window) {
+            bcChannel = new BroadcastChannel('iraqi_task_chat_v1');
+            bcChannel.onmessage = (ev) => handleIncomingMessage(ev.data);
+          }
+        } catch (e) {}
+      }
+
+      function transmitMessage(payload) {
+        // 1. Same-device tabs instant transfer
+        try {
+          if (bcChannel) bcChannel.postMessage(payload);
+        } catch (e) {}
+        // 2. Direct WebRTC P2P DataChannel transfer
+        try {
+          if (rtcChannel && rtcChannel.readyState === 'open') {
+            rtcChannel.send(JSON.stringify(payload));
+          }
+        } catch (e) {}
+        // 3. Optional user-connected WebSocket server
+        try {
+          if (wsConn && wsConn.readyState === 1) {
+            wsConn.send(JSON.stringify(payload));
+          }
+        } catch (e) {}
+        // 4. Native Android Bluetooth RFCOMM bridge (when running inside APK)
+        try {
+          if (window.AndroidBT && typeof window.AndroidBT.send === 'function') {
+            window.AndroidBT.send(JSON.stringify(payload));
+          }
+        } catch (e) {}
+        // 5. Native Android Wi-Fi / Hotspot LAN TCP bridge (when running inside APK)
+        try {
+          if (window.AndroidLAN && typeof window.AndroidLAN.send === 'function') {
+            window.AndroidLAN.send(JSON.stringify(payload));
+          }
+        } catch (e) {}
+      }
+
+      function encodeSdp(desc) {
+        return btoa(unescape(encodeURIComponent(JSON.stringify(desc))));
+      }
+
+      function decodeSdp(str) {
+        return JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
+      }
+
+      function waitForIceComplete(pc) {
+        return new Promise((resolve) => {
+          if (pc.iceGatheringState === 'complete') {
+            resolve();
+            return;
+          }
+          const done = () => {
+            pc.removeEventListener('icegatheringstatechange', onChange);
+            clearTimeout(t);
+            resolve();
+          };
+          const onChange = () => {
+            if (pc.iceGatheringState === 'complete') done();
+          };
+          pc.addEventListener('icegatheringstatechange', onChange);
+          const t = setTimeout(done, 2500);
+        });
+      }
+
+      function setupRtcChannel(ch) {
+        rtcChannel = ch;
+        ch.onopen = () => {
+          setP2PStatus('متصل مباشر P2P ✅', true);
+          showToast('انفتح خط نقل الرسائل المباشر بين الجهازين ✅');
+        };
+        ch.onmessage = (ev) => {
+          try {
+            handleIncomingMessage(JSON.parse(ev.data));
+          } catch (e) {}
+        };
+        ch.onclose = () => {
+          rtcChannel = null;
+          setP2PStatus('تم قطع الاتصال المباشر', false);
+        };
+      }
+
+      function createRtcPeer() {
+        if (rtcPeer) {
+          try { rtcPeer.close(); } catch (e) {}
+        }
+        const config = state.commNet === 'local'
+          ? { iceServers: [] }
+          : { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+        rtcPeer = new RTCPeerConnection(config);
+        rtcPeer.ondatachannel = (ev) => setupRtcChannel(ev.channel);
+        rtcPeer.ontrack = (ev) => {
+          const stream = ev.streams && ev.streams[0];
+          if (!stream) return;
+          try {
+            if (stream.getVideoTracks().length > 0) {
+              callRemoteVideo.srcObject = stream;
+              callRemoteVideo.classList.add('show');
+            }
+            callRemoteAudio.srcObject = stream;
+          } catch (e) {}
+          callOverlay.classList.add('open');
+          callStatusText.textContent = 'مكالمة مباشرة متصلة ✅';
+        };
+        rtcPeer.onconnectionstatechange = () => {
+          if (rtcPeer && (rtcPeer.connectionState === 'failed' || rtcPeer.connectionState === 'disconnected')) {
+            setP2PStatus('انقطع الاتصال', false);
+          }
+        };
+        return rtcPeer;
+      }
+
+      p2pCreateOfferBtn.addEventListener('click', async () => {
+        try {
+          if (!('RTCPeerConnection' in window)) {
+            showToast('جهازك ما يدعم WebRTC هنا');
+            return;
+          }
+          p2pCodeBox.value = '';
+          setP2PStatus('جاري تجهيز الكود...', false);
+          const pc = createRtcPeer();
+          setupRtcChannel(pc.createDataChannel('chat'));
+          const offer = await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          await waitForIceComplete(pc);
+          p2pCodeBox.value = encodeSdp(pc.localDescription);
+          setP2PStatus('انسخ الكود وأرسله للجهاز الثاني', false);
+          showToast('انصنع كود الربط! انسخه وأرسله للطرف الثاني');
+        } catch (e) {
+          setP2PStatus('تعذّر إنشاء الكود', false);
+          showToast('تعذّر إنشاء كود الربط بهذا المتصفح');
+        }
+      });
+
+      p2pAcceptCodeBtn.addEventListener('click', async () => {
+        const raw = p2pCodeBox.value.trim();
+        if (!raw) {
+          showToast('الصق كود الربط أولاً');
+          return;
+        }
+        try {
+          const sdp = decodeSdp(raw);
+          if (sdp.type === 'offer') {
+            const pc = createRtcPeer();
+            await pc.setRemoteDescription(new RTCSessionDescription(sdp));
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            await waitForIceComplete(pc);
+            p2pCodeBox.value = encodeSdp(pc.localDescription);
+            setP2PStatus('انسخ كود الرد للجهاز الأول', false);
+            showToast('انصنع كود الرد! أرسله للجهاز الأول للتأكيد');
+          } else if (sdp.type === 'answer') {
+            if (!rtcPeer) {
+              showToast('اضغط «إنشاء كود ربط» أولاً قبل لصق الرد');
+              return;
+            }
+            await rtcPeer.setRemoteDescription(new RTCSessionDescription(sdp));
+            setP2PStatus('جاري إكمال الربط...', false);
+          } else {
+            showToast('الكود غير صحيح');
+          }
+        } catch (e) {
+          showToast('الكود غير صالح أو ناقص');
+        }
+      });
+
+      p2pCopyCodeBtn.addEventListener('click', async () => {
+        const txt = p2pCodeBox.value.trim();
+        if (!txt) {
+          showToast('ماكو كود للنسخ بعد');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('تم نسخ الكود 📋');
+        } catch (e) {
+          p2pCodeBox.select();
+          try {
+            document.execCommand('copy');
+            showToast('تم نسخ الكود 📋');
+          } catch (err) {
+            showToast('حدد الكود وانسخه يدوياً');
+          }
+        }
+      });
+
+      p2pDisconnectBtn.addEventListener('click', () => {
+        if (rtcChannel) { try { rtcChannel.close(); } catch (e) {} rtcChannel = null; }
+        if (rtcPeer) { try { rtcPeer.close(); } catch (e) {} rtcPeer = null; }
+        if (wsConn) { try { wsConn.close(); } catch (e) {} wsConn = null; }
+        try {
+          if (window.AndroidBT && typeof window.AndroidBT.disconnect === 'function') {
+            window.AndroidBT.disconnect();
+          }
+        } catch (e) {}
+        try {
+          if (window.AndroidLAN && typeof window.AndroidLAN.disconnect === 'function') {
+            window.AndroidLAN.disconnect();
+          }
+        } catch (e) {}
+        wsConnectBtn.textContent = 'اتصال';
+        setP2PStatus('متصل بين النوافذ تلقائياً', false);
+        showToast('تم قطع الاتصال الخارجي');
+      });
+
+      wsConnectBtn.addEventListener('click', () => {
+        if (wsConn && wsConn.readyState === 1) {
+          try { wsConn.close(); } catch (e) {}
+          wsConn = null;
+          wsConnectBtn.textContent = 'اتصال';
+          setP2PStatus('متصل بين النوافذ تلقائياً', false);
+          return;
+        }
+        const url = wsUrlInput.value.trim();
+        if (!/^wss:\/\//i.test(url)) {
+          showToast('أدخل عنوان خادم يبدأ بـ wss://');
+          return;
+        }
+        try {
+          setP2PStatus('جاري الاتصال بالخادم...', false);
+          wsConn = new WebSocket(url);
+          wsConn.onopen = () => {
+            wsConnectBtn.textContent = 'قطع';
+            setP2PStatus('متصل بالخادم ✅', true);
+            showToast('تم الاتصال بالخادم ✅');
+          };
+          wsConn.onmessage = (ev) => {
+            try {
+              handleIncomingMessage(JSON.parse(ev.data));
+            } catch (e) {
+              handleIncomingMessage({ text: String(ev.data), net: 'online' });
+            }
+          };
+          wsConn.onerror = () => {
+            setP2PStatus('فشل الاتصال بالخادم', false);
+            showToast('تعذّر الاتصال بالخادم');
+          };
+          wsConn.onclose = () => {
+            wsConn = null;
+            wsConnectBtn.textContent = 'اتصال';
+            setP2PStatus('متصل بين النوافذ تلقائياً', false);
+          };
+        } catch (e) {
+          setP2PStatus('فشل الاتصال بالخادم', false);
+          showToast('عنوان الخادم غير صالح');
+        }
+      });
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+        const contact = getActiveContact();
+        const timeStr = formatNowHM();
+        if (!Array.isArray(state.messages[contact.id])) state.messages[contact.id] = [];
+        state.messages[contact.id].push({
+          side: 'me',
+          text,
+          time: timeStr,
+          net: state.commNet
+        });
+        chatInput.value = '';
+        saveState();
+        renderComm();
+        transmitMessage({
+          senderId: senderTabId,
+          fromDeviceId: state.myDeviceId,
+          fromName: state.myDeviceName,
+          contactId: contact.id,
+          text,
+          time: timeStr,
+          net: state.commNet
+        });
+      });
+
+      clearChatBtn.addEventListener('click', () => {
+        const contact = getActiveContact();
+        state.messages[contact.id] = [];
+        saveState();
+        renderComm();
+        showToast('تم مسح رسائل هذه المحادثة');
+      });
+
+      startVoiceCallBtn.addEventListener('click', () => startCall(false));
+      startVideoCallBtn.addEventListener('click', () => startCall(true));
+      callHangupBtn.addEventListener('click', endCall);
+
+      callMuteBtn.addEventListener('click', () => {
+        callMuted = !callMuted;
+        callMuteBtn.classList.toggle('active', callMuted);
+        try {
+          if (window.AndroidBT && typeof window.AndroidBT.setMicMuted === 'function') {
+            window.AndroidBT.setMicMuted(callMuted);
+          }
+        } catch (e) {}
+        showToast(callMuted ? 'تم كتم الميكروفون' : 'تم تشغيل الميكروفون');
+      });
+
+      callSpeakerBtn.addEventListener('click', () => {
+        callSpeaker = !callSpeaker;
+        callSpeakerBtn.classList.toggle('active', callSpeaker);
+        showToast(callSpeaker ? 'مكبر الصوت شغّال' : 'تم إيقاف مكبر الصوت');
+      });
+
+      callCamBtn.addEventListener('click', async () => {
+        callCamOn = !callCamOn;
+        callCamBtn.classList.toggle('active', callCamOn);
+        if (callCamOn && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            callVideoPreview.srcObject = activeMediaStream;
+            callVideoPreview.classList.add('show');
+          } catch (e) {
+            callCamOn = false;
+            callCamBtn.classList.remove('active');
+            showToast('تعذّر تشغيل الكاميرا');
+          }
+        } else {
+          stopMediaStream();
+        }
+      });
+
+      myDeviceNameInput.addEventListener('input', () => {
+        state.myDeviceName = myDeviceNameInput.value.trim() || ('جهازي ' + state.myDeviceId.slice(-4));
+        saveState();
+      });
+
+      toggleDiscoverableBtn.addEventListener('click', () => {
+        state.discoverable = !state.discoverable;
+        saveState();
+        renderDiscoveryUi();
+        showToast(state.discoverable ? 'جهازك صار مرئي للأجهزة القريبة 👁️' : 'جهازك صار مخفي عن البحث 🙈');
+      });
+
+      scanDevicesBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        discoveredPeers = {};
+        renderDiscoveryUi();
+        sendControlPacket({ kind: 'presence-ping' });
+        let nativeFound = false;
+        if (window.AndroidLAN && typeof window.AndroidLAN.startScan === 'function') {
+          try { window.AndroidLAN.startScan(state.myDeviceName); nativeFound = true; } catch (e) {}
+        }
+        if (window.AndroidBT && typeof window.AndroidBT.startScan === 'function') {
+          try { window.AndroidBT.startScan(); nativeFound = true; } catch (e) {}
+        }
+        showToast(nativeFound ? 'جاري البحث عبر الواي فاي/الهوت سبوت والبلوتوث... 🔍' : 'جاري البحث عن الأجهزة اللي عدها التطبيق... 🔍');
+      });
+
+      btEnableBtn.addEventListener('click', () => {
+        ensureAudioCtx();
+        if (window.AndroidBT && typeof window.AndroidBT.enableBluetooth === 'function') {
+          try {
+            window.AndroidBT.enableBluetooth();
+            if (typeof window.AndroidBT.makeDiscoverable === 'function') {
+              window.AndroidBT.makeDiscoverable();
+            }
+          } catch (e) {}
+          showToast('تم إرسال طلب تشغيل البلوتوث وإظهار الجهاز 🟦');
+        } else {
+          showToast('هذا الزر يفتح البلوتوث تلقائياً فقط داخل الـ APK المبني من ملف المشروع (Android Studio)');
+        }
+      });
+
+      btScanBtn.addEventListener('click', async () => {
+        ensureAudioCtx();
+        if (window.AndroidBT && typeof window.AndroidBT.startScan === 'function') {
+          try { window.AndroidBT.startScan(); } catch (e) {}
+          showToast('جاري فحص أجهزة البلوتوث القريبة (أندرويد)... 🟦');
+          return;
+        }
+        if (!('bluetooth' in navigator) || !navigator.bluetooth || !navigator.bluetooth.requestDevice) {
+          showToast('البلوتوث المباشر مو مدعوم هنا — يحتاج صلاحية Android أصلية (Nearby / RFCOMM) بالـ APK');
+          return;
+        }
+        try {
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true,
+            optionalServices: []
+          });
+          if (device) {
+            const btKey = 'bt_' + (device.id || uid());
+            discoveredPeers[btKey] = {
+              senderId: btKey,
+              deviceId: device.id ? ('BT-' + String(device.id).slice(0, 8)) : 'BT-DEVICE',
+              name: (device.name || 'جهاز بلوتوث قريب') + ' (BLE)',
+              lastSeen: Date.now(),
+              status: 'idle'
+            };
+            renderDiscoveryUi();
+            showToast(`انلگى جهاز بلوتوث: ${device.name || 'جهاز قريب'} 🟦`);
+          }
+        } catch (err) {
+          if (err && err.name === 'NotFoundError') {
+            showToast('تم إلغاء البحث عن أجهزة البلوتوث');
+          } else {
+            showToast('تعذّر فتح البلوتوث بهذا المتصفح/المعاينة — يتطلب صلاحية Android أصلية');
+          }
+        }
+      });
+
+      clearDeniedBtn.addEventListener('click', () => {
+        discoveredPeers = {};
+        renderDiscoveryUi();
+      });
+
+      discoveredList.addEventListener('click', (e) => {
+        const reqBtn = e.target.closest('button[data-peer-req]');
+        if (reqBtn) {
+          const targetId = reqBtn.dataset.peerReq;
+          const peer = discoveredPeers[targetId];
+          if (!peer) return;
+          if (peer.lanIp && window.AndroidLAN && typeof window.AndroidLAN.connect === 'function') {
+            peer.status = 'pending';
+            renderDiscoveryUi();
+            try { window.AndroidLAN.connect(peer.lanIp); } catch (err) {}
+            showToast(`جاري الاتصال عبر الواي فاي/الهوت سبوت مع ${peer.name}... 📶`);
+            return;
+          }
+          if (peer.btAddress && window.AndroidBT && typeof window.AndroidBT.connect === 'function') {
+            peer.status = 'pending';
+            renderDiscoveryUi();
+            try { window.AndroidBT.connect(peer.btAddress); } catch (err) {}
+            showToast(`جاري الاتصال عبر البلوتوث مع ${peer.name}... 🟦`);
+            return;
+          }
+          peer.status = 'pending';
+          renderDiscoveryUi();
+          sendControlPacket({ kind: 'connect-request', targetSenderId: targetId });
+          showToast('انرسل طلب الاتصال — ننتظر موافقة الطرف الثاني 🔐');
+          return;
+        }
+        const cancelBtn = e.target.closest('button[data-peer-cancel]');
+        if (cancelBtn) {
+          const targetId = cancelBtn.dataset.peerCancel;
+          if (discoveredPeers[targetId]) discoveredPeers[targetId].status = 'idle';
+          renderDiscoveryUi();
+          return;
+        }
+        const revokeBtn = e.target.closest('button[data-peer-revoke]');
+        if (revokeBtn) {
+          const targetId = revokeBtn.dataset.peerRevoke;
+          const peer = discoveredPeers[targetId];
+          if (peer) {
+            peer.status = 'idle';
+            state.approvedPeerIds = state.approvedPeerIds.filter((id) => id !== peer.deviceId);
+            saveState();
+            sendControlPacket({ kind: 'connect-revoke', targetSenderId: targetId });
+          }
+          renderDiscoveryUi();
+          showToast('تم إلغاء صلاحية الاتصال');
+        }
+      });
+
+      permAllowBtn.addEventListener('click', () => {
+        if (!activePermissionReq) return;
+        const req = activePermissionReq;
+        discoveredPeers[req.senderId] = {
+          senderId: req.senderId,
+          deviceId: req.fromDeviceId || 'DEV-PEER',
+          name: req.fromName || 'جهاز قريب',
+          lastSeen: Date.now(),
+          status: 'connected'
+        };
+        if (!state.approvedPeerIds.includes(req.fromDeviceId)) {
+          state.approvedPeerIds.push(req.fromDeviceId);
+        }
+        sendControlPacket({ kind: 'connect-accept', targetSenderId: req.senderId });
+        ensurePeerContact(req.fromDeviceId, req.fromName);
+        activePermissionReq = null;
+        permissionModal.classList.remove('open');
+        renderDiscoveryUi();
+        playChime('success');
+        showToast(`انطيت صلاحية لـ «${req.fromName}» ✅`);
+        setTimeout(showNextPermissionModal, 200);
+      });
+
+      permDenyBtn.addEventListener('click', () => {
+        if (!activePermissionReq) return;
+        const req = activePermissionReq;
+        sendControlPacket({ kind: 'connect-reject', targetSenderId: req.senderId });
+        activePermissionReq = null;
+        permissionModal.classList.remove('open');
+        showToast('تم رفض طلب الاتصال ❌');
+        setTimeout(showNextPermissionModal, 200);
+      });
+
+      // Global callbacks invoked by Android Kotlin BluetoothBridge (window.AndroidBT)
+      window.onAndroidBTDevices = function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach((dev) => {
+          if (!dev || !dev.address) return;
+          const key = 'bt_' + dev.address;
+          const prev = discoveredPeers[key];
+          discoveredPeers[key] = {
+            senderId: key,
+            deviceId: dev.address,
+            btAddress: dev.address,
+            name: (dev.name || 'جهاز بلوتوث') + ' (بلوتوث)',
+            lastSeen: Date.now(),
+            status: prev ? prev.status : 'idle'
+          };
+        });
+        renderDiscoveryUi();
+      };
+
+      window.onAndroidBTMessage = function (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          handleIncomingMessage(parsed);
+        } catch (e) {
+          handleIncomingMessage({
+            senderId: 'bt_remote',
+            fromDeviceId: 'BT-PEER',
+            fromName: 'جهاز بلوتوث',
+            text: String(raw || ''),
+            time: formatNowHM(),
+            net: 'local'
+          });
+        }
+      };
+
+      window.onAndroidBTStatus = function (status) {
+        if (status === 'connected') {
+          setP2PStatus('متصل بالبلوتوث ✅', true);
+          playChime('success');
+          showToast('تم الاتصال عبر البلوتوث بنجاح ✅');
+        } else if (status === 'disconnected') {
+          setP2PStatus('انقطع اتصال البلوتوث', false);
+          showToast('انقطع اتصال البلوتوث');
+        } else if (status === 'error') {
+          setP2PStatus('تعذّر الاتصال بالبلوتوث', false);
+          showToast('فشل الاتصال عبر البلوتوث — تأكد إن الجهاز الثاني مقترن وفاتح التطبيق');
+        } else if (status === 'bt_enabled') {
+          setP2PStatus('البلوتوث شغّال ✅', true);
+          showToast('تم تشغيل البلوتوث بنجاح 🟦');
+        } else if (status === 'bt_disabled') {
+          setP2PStatus('البلوتوث مطفي', false);
+          showToast('البلوتوث مطفي — اضغط تشغيل البلوتوث');
+        } else if (status === 'voice_connected') {
+          callStatusText.textContent = 'متصل بالصوت عبر البلوتوث 🎙️';
+          showToast('المكالمة الصوتية عبر البلوتوث شغالة ✅');
+        } else if (status === 'voice_error') {
+          showToast('تعذّر فتح مكالمة الصوت عبر البلوتوث — تأكد من الاقتران وصلاحية المايك');
+        }
+      };
+
+      // Global callbacks invoked by Android Kotlin LanBridge (window.AndroidLAN)
+      window.onAndroidLANDevices = function (list) {
+        if (!Array.isArray(list)) return;
+        list.forEach((dev) => {
+          if (!dev || !dev.ip) return;
+          const key = 'lan_' + dev.ip;
+          const prev = discoveredPeers[key];
+          discoveredPeers[key] = {
+            senderId: key,
+            deviceId: dev.ip,
+            lanIp: dev.ip,
+            name: (dev.name || 'جهاز على الواي فاي') + ' (واي فاي)',
+            lastSeen: Date.now(),
+            status: prev ? prev.status : 'idle'
+          };
+        });
+        renderDiscoveryUi();
+      };
+
+      window.onAndroidLANMessage = function (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          handleIncomingMessage(parsed);
+        } catch (e) {
+          handleIncomingMessage({
+            senderId: 'lan_remote',
+            fromDeviceId: 'LAN-PEER',
+            fromName: 'جهاز واي فاي',
+            text: String(raw || ''),
+            time: formatNowHM(),
+            net: 'local'
+          });
+        }
+      };
+
+      window.onAndroidLANStatus = function (status) {
+        if (status === 'connected') {
+          setP2PStatus('متصل عبر الواي فاي/الهوت سبوت ✅', true);
+          playChime('success');
+          showToast('تم الاتصال عبر الواي فاي/الهوت سبوت بنجاح ✅');
+        } else if (status === 'disconnected') {
+          setP2PStatus('انقطع اتصال الواي فاي', false);
+        } else if (status === 'error') {
+          setP2PStatus('تعذّر الاتصال عبر الواي فاي', false);
+          showToast('فشل الاتصال — تأكد إن الجهازين على نفس الواي فاي أو الهوت سبوت');
+        }
+      };
+
+      // Init
+      loadState();
+      updateSoundIcon();
+      ringtoneSelect.value = state.ringtone || 'loud';
+      updateVoiceUi();
+      updateWakeLockUi();
+      detectArabicVoice();
+      customStudyMin.value = String(state.studyFocusMin);
+      setStudyPhase('focus', true);
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === state.filter));
+      applyMode(state.activeMode === 'sleep' || state.activeMode === 'theater' ? 'normal' : state.activeMode, false);
+      switchView(state.activeView || 'tasks');
+      initBroadcastChannel();
+      renderDiscoveryUi();
+      renderTasks();
+      renderComm();
+      updateTick();
+      clearInterval(tickInterval);
+      tickInterval = setInterval(updateTick, 500);
+    })();
+  </script>
+</body>
+</html>
